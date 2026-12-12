@@ -1,0 +1,3302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anatolian Table: Turkish Restaurant &amp; Nutrition</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #130b07;
+      background-image:
+        radial-gradient(circle at 14% 12%, rgba(14, 116, 144, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 86% 88%, rgba(194, 65, 12, 0.24) 0%, transparent 45%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.014) 0px, rgba(255,255,255,0.014) 2px, transparent 2px, transparent 14px);
+      color: #fdf8f0;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+    .game-btn {
+      transition: transform 0.1s ease, box-shadow 0.15s ease, filter 0.15s ease;
+      cursor: pointer;
+    }
+    .game-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.07);
+    }
+    .game-btn:active:not(:disabled) {
+      transform: translateY(1px) scale(0.985);
+    }
+    .canvas-wrap {
+      aspect-ratio: 840 / 620;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(255,255,255,0.05);
+      border-radius: 8px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(245, 158, 11, 0.55);
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+  <!-- TOP NAVIGATION & SHIFT METRICS -->
+  <header class="w-full bg-[#110a06]/95 border-b border-amber-500/30 px-3 py-2 sm:px-6 flex flex-wrap items-center justify-between gap-2 z-20 shadow-lg">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-700 flex items-center justify-center shadow-md border border-amber-300/40 shrink-0">
+        <svg class="w-6 h-6 text-amber-50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <ellipse cx="12" cy="15" rx="9" ry="3.5" />
+          <path d="M5 15c0-4.2 3.1-7.5 7-7.5s7 3.3 7 7.5" />
+          <circle cx="12" cy="6.2" r="1.2" fill="currentColor" />
+        </svg>
+      </div>
+      <div>
+        <h1 class="text-base sm:text-xl font-bold tracking-wide text-amber-300 leading-none">
+          ANATOLIAN TABLE: TURKISH RESTAURANT &amp; NUTRITION
+        </h1>
+        <p class="text-[11px] sm:text-xs text-amber-100/75 mt-0.5">
+          Nutrition 120 Applied Culinary Simulation · Precision Prep, Turkish Meal Macros &amp; Restaurant Growth
+        </p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+      <div class="bg-stone-900/95 border border-amber-500/35 rounded-xl px-2.5 py-1 text-center min-w-[64px]">
+        <div class="text-[9px] uppercase tracking-wider text-amber-200/75 font-bold">Day</div>
+        <div id="hud-day" class="font-display text-sm sm:text-base font-bold text-amber-300">Day 1</div>
+      </div>
+      <div class="bg-stone-900/95 border border-emerald-500/45 rounded-xl px-2.5 py-1 text-center min-w-[86px]">
+        <div class="text-[9px] uppercase tracking-wider text-emerald-200/75 font-bold">Wallet</div>
+        <div id="hud-wallet" class="font-display text-sm sm:text-base font-bold text-emerald-300">$0.00</div>
+      </div>
+      <div class="bg-stone-900/95 border border-amber-500/35 rounded-xl px-2.5 py-1 text-center min-w-[70px]">
+        <div class="text-[9px] uppercase tracking-wider text-amber-200/75 font-bold">Shift</div>
+        <div id="hud-timer" class="font-display text-sm sm:text-base font-bold text-amber-400">05:00</div>
+      </div>
+      <div class="bg-stone-900/95 border border-teal-500/35 rounded-xl px-2.5 py-1 text-center min-w-[66px]">
+        <div class="text-[9px] uppercase tracking-wider text-teal-200/75 font-bold">Score</div>
+        <div id="hud-score" class="font-display text-sm sm:text-base font-bold text-teal-300">0</div>
+      </div>
+      <div class="bg-stone-900/95 border border-emerald-500/35 rounded-xl px-2.5 py-1 text-center min-w-[58px]">
+        <div class="text-[9px] uppercase tracking-wider text-emerald-200/75 font-bold">Served</div>
+        <div id="hud-orders" class="font-display text-sm sm:text-base font-bold text-emerald-300">0</div>
+      </div>
+      <div class="bg-stone-900/95 border border-orange-500/35 rounded-xl px-2.5 py-1 text-center min-w-[54px]">
+        <div class="text-[9px] uppercase tracking-wider text-orange-200/75 font-bold">Streak</div>
+        <div id="hud-combo" class="font-display text-sm sm:text-base font-bold text-orange-400">x1</div>
+      </div>
+
+      <button id="btn-upgrades-preview" type="button" class="game-btn px-2.5 py-2 rounded-xl bg-amber-900/90 hover:bg-amber-800 border border-amber-400/50 text-amber-100 text-xs font-bold">
+        Upgrades
+      </button>
+      <button id="btn-guide" type="button" class="game-btn px-2.5 py-2 rounded-xl bg-teal-900/90 hover:bg-teal-800 border border-teal-500/40 text-teal-100 text-xs font-bold">
+        Nutrition Guide
+      </button>
+      <button id="btn-mute" type="button" class="game-btn px-2.5 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 border border-stone-600 text-amber-200 text-xs font-bold">
+        Sound: ON
+      </button>
+      <button id="btn-pause" type="button" class="game-btn px-2.5 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 border border-stone-600 text-amber-200 text-xs font-bold">
+        Pause
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE: 2D TURKISH RESTAURANT CANVAS (LEFT) + NUTRITION & SERVE HUD (RIGHT) -->
+  <main class="flex-1 w-full max-w-[1540px] mx-auto p-2 sm:p-3 grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
+
+    <!-- LEFT: 2D RESTAURANT CANVAS & 4 STATION QUICK-SELECT BAR (7 COLS) -->
+    <section class="lg:col-span-7 flex flex-col gap-2">
+      <div id="canvas-wrapper" class="canvas-wrap relative w-full rounded-2xl overflow-hidden border-2 border-amber-500/45 shadow-2xl bg-[#1f130c]">
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- Compact Controls Legend -->
+        <div class="pointer-events-none absolute top-2 left-2 hidden sm:flex items-center gap-1.5 bg-black/80 px-2.5 py-1 rounded-xl border border-white/15 text-[10px] text-amber-100">
+          <span class="px-1.5 py-0.5 rounded bg-white/15 font-bold">Click / WASD</span> Stations
+          <span class="px-1.5 py-0.5 rounded bg-emerald-500/35 font-bold text-emerald-200">SPACE / E</span> Lock Green Zone
+          <span class="px-1.5 py-0.5 rounded bg-amber-500/35 font-bold text-amber-200">ENTER</span> Serve
+        </div>
+      </div>
+
+      <!-- 4 STATION TABS, 3 DISH CARDS & PRECISION MINI-GAME LOCK BAR -->
+      <div class="bg-[#18100b]/95 border border-amber-500/30 rounded-2xl p-2.5 shadow-xl flex flex-col gap-2">
+        <div class="grid grid-cols-4 gap-1.5" id="station-tabs">
+          <button type="button" data-station="0" class="station-tab game-btn rounded-xl p-2 text-left border-2 border-amber-400 bg-gradient-to-br from-red-950/90 to-stone-900">
+            <div class="text-[9.5px] font-bold uppercase tracking-wider text-red-300">1 · Grill Station</div>
+            <div class="text-xs font-bold text-white truncate">Grilled Mains</div>
+          </button>
+          <button type="button" data-station="1" class="station-tab game-btn rounded-xl p-2 text-left border border-stone-700 bg-stone-900/80">
+            <div class="text-[9.5px] font-bold uppercase tracking-wider text-emerald-300">2 · Meze &amp; Olive Oil</div>
+            <div class="text-xs font-bold text-white truncate">Fresh Mezes</div>
+          </button>
+          <button type="button" data-station="2" class="station-tab game-btn rounded-xl p-2 text-left border border-stone-700 bg-stone-900/80">
+            <div class="text-[9.5px] font-bold uppercase tracking-wider text-amber-300">3 · Soup &amp; Grain</div>
+            <div class="text-xs font-bold text-white truncate">Soups &amp; Grains</div>
+          </button>
+          <button type="button" data-station="3" class="station-tab game-btn rounded-xl p-2 text-left border border-stone-700 bg-stone-900/80">
+            <div class="text-[9.5px] font-bold uppercase tracking-wider text-sky-300">4 · Drinks &amp; Treats</div>
+            <div class="text-xs font-bold text-white truncate">Beverages &amp; Dessert</div>
+          </button>
+        </div>
+
+        <!-- LIVE BOTTOM HUD PRECISION TIMING BAR BANNER -->
+        <div id="hud-minigame-banner" class="hidden bg-stone-950 border-2 border-amber-400/70 rounded-xl p-2 flex flex-col gap-1.5 shadow-inner">
+          <div class="flex items-center justify-between text-[11px] font-extrabold">
+            <span id="hud-mg-dish-label" class="text-amber-300">Prepping Chicken Kebab — Stop needle in the center GREEN zone!</span>
+            <span class="text-emerald-300">Press [SPACE / E] or Click LOCK GREEN!</span>
+          </div>
+          <div id="hud-mg-track" class="relative w-full h-5 rounded-lg overflow-hidden border border-stone-600 flex cursor-pointer">
+            <div id="hud-mg-red-left" class="h-full bg-rose-600/90 flex items-center justify-center text-[9px] font-extrabold text-white/90" style="width: 35%">RUSHED</div>
+            <div id="hud-mg-green" class="h-full bg-emerald-500 flex items-center justify-center text-[9.5px] font-extrabold text-stone-950 shadow-inner" style="width: 30%">PERFECT</div>
+            <div id="hud-mg-red-right" class="h-full bg-rose-600/90 flex items-center justify-center text-[9px] font-extrabold text-white/90" style="width: 35%">OVERCOOKED</div>
+            <div id="hud-mg-needle" class="absolute top-0 bottom-0 w-1.5 bg-white shadow-[0_0_8px_#ffffff]" style="left: 50%; transform: translateX(-50%);"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-stretch">
+          <div class="sm:col-span-9 grid grid-cols-3 gap-1.5" id="dish-selector-cards">
+            <!-- Dynamically populated with 3 dishes per station -->
+          </div>
+
+          <div class="sm:col-span-3 flex">
+            <button id="btn-prep" type="button" class="w-full game-btn rounded-xl px-2 py-2 bg-gradient-to-r from-amber-500 to-orange-600 text-stone-950 font-display font-bold text-xs shadow-lg border border-amber-300 flex flex-col items-center justify-center">
+              <span id="btn-prep-label">START PREP</span>
+              <span id="btn-prep-sub" class="text-[9px] font-sans font-extrabold opacity-85">[SPACE / E]</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: SINGLE ACTIVE GUEST ORDER, ANATOLIAN PLATE & COPPER TRAY PANEL (5 COLS) -->
+    <aside class="lg:col-span-5 bg-[#18100b]/95 border border-teal-500/35 rounded-2xl p-3 shadow-xl flex flex-col justify-between gap-2.5">
+
+      <!-- 1. SINGLE ACTIVE GUEST CARD -->
+      <div class="bg-gradient-to-br from-[#0e4d64]/75 to-stone-900/95 border border-teal-400/35 rounded-xl p-3">
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <span id="cust-status-pill" class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40">
+            Guest #1 · At Counter
+          </span>
+          <span id="cust-pattern-badge" class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-teal-500/25 text-teal-200 border border-teal-400/40">
+            Order Pattern: 1 Main + 1 Meze
+          </span>
+        </div>
+
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <div id="cust-portrait" class="w-11 h-11 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-2xl shrink-0">
+              🧑‍🎓
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <h2 id="cust-name" class="font-display text-base font-bold text-white leading-tight">University Student</h2>
+                <span id="cust-badge" class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30">
+                  Exam Focus
+                </span>
+              </div>
+              <p id="cust-goal" class="text-[11px] text-teal-100/90 mt-0.5 leading-snug">
+                Low Glycemic / No Refined Sugar
+              </p>
+            </div>
+          </div>
+
+          <div class="text-right shrink-0 bg-black/55 px-2.5 py-1 rounded-lg border border-white/10">
+            <div class="text-[9px] uppercase text-stone-400 font-bold">Patience</div>
+            <div id="cust-patience-text" class="font-display text-sm font-bold text-emerald-400">100%</div>
+          </div>
+        </div>
+
+        <!-- Guest Patience Progress Bar -->
+        <div class="w-full h-2 bg-stone-950 rounded-full overflow-hidden mt-2">
+          <div id="cust-patience-bar" class="h-full bg-emerald-400 transition-all duration-150" style="width: 100%"></div>
+        </div>
+
+        <!-- Achievable Protein / Carbs / Fibre Target Windows -->
+        <div class="grid grid-cols-3 gap-1.5 mt-2.5">
+          <div class="bg-stone-950/85 border border-rose-500/30 rounded-lg p-1.5">
+            <div class="flex justify-between items-center text-[9.5px] font-bold">
+              <span class="text-rose-300">Protein</span>
+              <span id="bar-protein-text" class="text-white">0 / 27–37g</span>
+            </div>
+            <div class="w-full h-1.5 bg-stone-900 rounded-full overflow-hidden mt-1">
+              <div id="bar-protein-fill" class="h-full bg-rose-500 transition-all duration-200" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="bg-stone-950/85 border border-amber-500/30 rounded-lg p-1.5">
+            <div class="flex justify-between items-center text-[9.5px] font-bold">
+              <span class="text-amber-300">Carbs</span>
+              <span id="bar-carbs-text" class="text-white">0 / 10–22g</span>
+            </div>
+            <div class="w-full h-1.5 bg-stone-900 rounded-full overflow-hidden mt-1">
+              <div id="bar-carbs-fill" class="h-full bg-amber-500 transition-all duration-200" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="bg-stone-950/85 border border-emerald-500/30 rounded-lg p-1.5">
+            <div class="flex justify-between items-center text-[9.5px] font-bold">
+              <span class="text-emerald-300">Fibre</span>
+              <span id="bar-fibre-text" class="text-white">0 / >=8g</span>
+            </div>
+            <div class="w-full h-1.5 bg-stone-900 rounded-full overflow-hidden mt-1">
+              <div id="bar-fibre-fill" class="h-full bg-emerald-500 transition-all duration-200" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. ANATOLIAN BALANCED PLATE VISUAL GAUGE -->
+      <div class="bg-stone-900/90 border border-teal-500/25 rounded-xl p-2.5 flex items-center gap-3">
+        <div class="relative w-14 h-14 shrink-0">
+          <svg id="plate-svg" viewBox="0 0 100 100" class="w-full h-full -rotate-90 drop-shadow-md">
+            <circle cx="50" cy="50" r="44" fill="#292524" stroke="#d97706" stroke-width="3" />
+            <circle id="arc-veg" cx="50" cy="50" r="32" fill="none" stroke="#10b981" stroke-width="14" stroke-dasharray="0 201" />
+            <circle id="arc-protein" cx="50" cy="50" r="32" fill="none" stroke="#f43f5e" stroke-width="14" stroke-dasharray="0 201" />
+            <circle id="arc-carb" cx="50" cy="50" r="32" fill="none" stroke="#f59e0b" stroke-width="14" stroke-dasharray="0 201" />
+            <circle id="arc-treat" cx="50" cy="50" r="32" fill="none" stroke="#a855f7" stroke-width="14" stroke-dasharray="0 201" />
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+            <span class="text-[7px] font-bold uppercase text-stone-400">Plate</span>
+            <span id="plate-balance-score" class="font-display text-[11px] font-bold text-white">--</span>
+          </div>
+        </div>
+
+        <div class="flex-1 text-[10.5px] space-y-0.5">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-amber-200">Anatolian Balanced Plate</span>
+            <span id="hud-calories" class="font-bold text-stone-300">0 kcal · 0mg Na · 0g Sat Fat</span>
+          </div>
+          <p class="text-[10px] text-stone-300 leading-tight">
+            <span class="text-emerald-400 font-bold">50% Olive Oil Mezes &amp; Veg</span> ·
+            <span class="text-rose-400 font-bold">25% Lean Protein</span> ·
+            <span class="text-amber-400 font-bold">25% Whole Grains &amp; Probiotics</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- 3. COPPER TRAY LIST, COMPLIMENTARY TEA & SERVE ORDER BUTTON -->
+      <div class="bg-stone-900/95 border border-amber-500/35 rounded-xl p-2.5 flex flex-col gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-1">
+          <span id="hud-tray-total-badge" class="text-[10.5px] px-2 py-0.5 rounded-lg bg-stone-950 border border-amber-500/40 text-amber-200 font-extrabold">
+            Subtotal: $0 · 0g P | 0g C | 0g F
+          </span>
+          <span id="tray-count-badge" class="text-[10px] px-2 py-0.5 rounded-lg bg-amber-500/20 text-amber-300 font-bold">
+            0 / 4 Plated
+          </span>
+        </div>
+
+        <div id="tray-pills" class="flex flex-col gap-1 min-h-[72px] max-h-[104px] overflow-y-auto pr-0.5">
+          <span class="text-[11px] italic text-stone-500 py-2">Copper Tray is empty — click any dish below and lock the GREEN zone to plate...</span>
+        </div>
+
+        <div class="grid grid-cols-12 gap-1.5">
+          <button id="btn-clear" type="button" class="col-span-4 game-btn rounded-xl py-2 px-2 bg-stone-800 hover:bg-red-950/90 text-red-300 border border-red-500/40 font-bold text-[11px]">
+            CLEAR [C]
+          </button>
+
+          <button id="btn-hospitality" type="button" class="col-span-8 game-btn rounded-xl py-2 px-2 bg-gradient-to-r from-rose-700 to-amber-700 text-amber-50 font-display font-bold text-xs border border-amber-300/60 shadow">
+            COMPLIMENTARY TEA (+35%) [T]
+          </button>
+        </div>
+
+        <button id="btn-serve" type="button" class="game-btn w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 via-emerald-400 to-teal-500 text-stone-950 font-display font-bold text-base shadow-xl border-2 border-emerald-200 flex items-center justify-center gap-2">
+          <span>SERVE ORDER [ENTER]</span>
+        </button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- START SCREEN MODAL -->
+  <div id="modal-start" class="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="max-w-3xl w-full bg-gradient-to-b from-[#24160e] to-[#150c07] border-2 border-amber-500/50 rounded-3xl p-5 sm:p-8 shadow-2xl my-auto">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="px-3 py-1 rounded-full bg-teal-900/90 border border-teal-400/40 text-teal-200 text-xs font-bold uppercase tracking-wider">
+          Turkish Restaurant · Nutrition 120 Simulation
+        </span>
+        <span class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold">
+          05:00 Lunch Shift · Earn Tips &amp; Upgrade Decor + Pets
+        </span>
+      </div>
+
+      <h1 class="font-display text-3xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-orange-300 to-teal-300 mb-2">
+        ANATOLIAN TABLE: TURKISH RESTAURANT &amp; NUTRITION
+      </h1>
+      <p class="text-sm sm:text-base text-amber-100/85 mb-5 leading-relaxed">
+        Manage your own <strong>Turkish Restaurant</strong> across <strong>5-minute lunch shifts</strong>! Match each guest's <strong>Order Pattern</strong> and <strong>Protein, Carbs &amp; Fibre</strong> windows for a chance at <strong>10% Good Tips</strong> and <strong>20% Perfect Tips</strong>, then invest your earnings into kitchen upgrades, Turkish decor, and two live restaurant pets!
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+        <div class="bg-stone-900/90 border border-emerald-500/30 rounded-2xl p-3.5">
+          <div class="text-emerald-400 font-display font-bold text-base mb-1">1. [ RED | GREEN | RED ] Prep</div>
+          <p class="text-xs text-stone-300 leading-relaxed">
+            Click any dish card across the <strong>4 Stations</strong> to start the oscillating needle. Press <kbd class="px-1 py-0.5 bg-stone-800 rounded border border-stone-600 text-amber-200">SPACE</kbd>/<kbd class="px-1 py-0.5 bg-stone-800 rounded border border-stone-600 text-amber-200">E</kbd> inside the center <strong>GREEN</strong> zone for <strong>PERFECT PREP</strong> (+0 Sat Fat/Sodium penalty)!
+          </p>
+        </div>
+        <div class="bg-stone-900/90 border border-rose-500/30 rounded-2xl p-3.5">
+          <div class="text-rose-300 font-display font-bold text-base mb-1">2. Complimentary Tea (4s Brew)</div>
+          <p class="text-xs text-stone-300 leading-relaxed">
+            Click the <strong>Copper Tea Maker</strong> or press <kbd class="px-1 py-0.5 bg-stone-800 rounded border border-stone-600 text-amber-200">T</kbd> to steep unsweetened Turkish tea for <strong>4.0s</strong> (no mini-game)—automatically serving and restoring <strong>+35%</strong> guest patience!
+          </p>
+        </div>
+        <div class="bg-stone-900/90 border border-amber-500/30 rounded-2xl p-3.5">
+          <div class="text-amber-300 font-display font-bold text-base mb-1">3. Tips &amp; Restaurant Upgrades</div>
+          <p class="text-xs text-stone-300 leading-relaxed">
+            Good Serves have a <strong>30% chance</strong> for a 10% tip; Perfect Serves have a <strong>60% chance</strong> for a 20% tip. Boost tip odds &amp; unlock <strong>Iznik Tiles</strong>, <strong>Oud Corner</strong>, <strong>Pamuk the Van Cat</strong>, and <strong>Karabaş the Anatolian Pup</strong>!
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="text-xs text-amber-200/85">
+          Saved Career: <strong id="start-saved-summary" class="text-emerald-300">Day 1 · Wallet: $0.00 · 0/8 Upgrades</strong>
+        </div>
+        <div class="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
+          <button id="btn-how-to-start" type="button" class="game-btn w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-stone-800 hover:bg-stone-700 text-amber-200 font-display font-bold text-sm border border-amber-500/30">
+            Menu Nutrition &amp; Prices
+          </button>
+          <button id="btn-start-game" type="button" onclick="window.startShift()" class="game-btn w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-teal-500 text-stone-950 font-display font-bold text-lg shadow-xl border border-amber-200">
+            START DAY 1 SHIFT (05:00)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TURKISH CUISINE NUTRITION & MENU PRICE TABLE MODAL -->
+  <div id="modal-guide" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
+    <div class="max-w-4xl w-full max-h-[88vh] bg-[#1b110b] border-2 border-teal-500/40 rounded-3xl p-5 sm:p-6 shadow-2xl flex flex-col">
+      <div class="flex items-center justify-between pb-3 border-b border-white/10">
+        <div>
+          <h2 class="font-display text-2xl font-bold text-amber-300">Turkish Cuisine Nutrition &amp; Menu Prices (12 Dishes)</h2>
+          <p class="text-xs text-stone-300">Exact Protein (g), Carbs (g), Fibre (g) &amp; Menu Price ($) per serving</p>
+        </div>
+        <button id="btn-close-guide" type="button" class="game-btn px-4 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-white font-bold text-sm border border-white/15">
+          Close
+        </button>
+      </div>
+
+      <div id="guide-dish-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 overflow-y-auto py-3 pr-1">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- PAUSE MODAL -->
+  <div id="modal-pause" class="hidden fixed inset-0 z-40 bg-black/75 flex items-center justify-center p-4">
+    <div class="bg-[#1e130c] border-2 border-amber-500/40 rounded-3xl p-6 max-w-sm w-full text-center shadow-2xl">
+      <h2 class="font-display text-3xl font-bold text-amber-300 mb-2">Kitchen Paused</h2>
+      <p class="text-sm text-stone-300 mb-5">Review your guest's Protein, Carbs &amp; Fibre target windows before resuming.</p>
+      <div class="flex flex-col gap-2.5">
+        <button id="btn-resume" type="button" class="game-btn w-full py-3 rounded-xl bg-emerald-500 text-stone-950 font-display font-bold text-base">
+          Resume Shift
+        </button>
+        <button id="btn-restart-pause" type="button" class="game-btn w-full py-2.5 rounded-xl bg-stone-800 text-amber-200 font-bold text-sm border border-stone-600">
+          Restart Current Day
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- END-OF-DAY NUTRITION 120 REPORT & RESTAURANT UPGRADE SHOP MODAL -->
+  <div id="modal-gameover" class="hidden fixed inset-0 z-50 bg-black/88 flex items-center justify-center p-2.5 sm:p-5 overflow-y-auto">
+    <div class="max-w-5xl w-full bg-gradient-to-b from-[#23150d] to-[#140c07] border-2 border-amber-400/55 rounded-3xl p-4 sm:p-6 shadow-2xl my-auto flex flex-col gap-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="report-day-pill" class="px-2.5 py-0.5 rounded-full bg-teal-900 text-teal-200 text-xs font-bold uppercase tracking-wider border border-teal-400/40">
+              Day 1 Complete · Nutrition 120 Report
+            </span>
+            <span id="report-grade" class="font-display text-xl font-bold text-amber-400">Grade: A+</span>
+          </div>
+          <h2 id="report-modal-heading" class="font-display text-xl sm:text-2xl font-bold text-white mt-1">
+            End-of-Day Nutrition Report &amp; Restaurant Upgrade Shop
+          </h2>
+        </div>
+
+        <div class="bg-emerald-950/90 border-2 border-emerald-400/60 rounded-2xl px-4 py-2 text-right">
+          <div class="text-[10px] uppercase tracking-wider text-emerald-300 font-extrabold">Restaurant Wallet</div>
+          <div id="shop-wallet-balance" class="font-display text-2xl font-bold text-emerald-300">$0.00</div>
+        </div>
+      </div>
+
+      <!-- Day Earnings & Nutrition Metrics Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-6 gap-2">
+        <div class="bg-stone-900/90 border border-emerald-500/30 rounded-xl p-2 text-center">
+          <div class="text-[9.5px] text-emerald-300 font-semibold">Base Sales</div>
+          <div id="rep-base-sales" class="font-display text-base sm:text-lg font-bold text-emerald-200">$0.00</div>
+        </div>
+        <div class="bg-stone-900/90 border border-amber-500/30 rounded-xl p-2 text-center">
+          <div class="text-[9.5px] text-amber-300 font-semibold">Tips Earned</div>
+          <div id="rep-tips-earned" class="font-display text-base sm:text-lg font-bold text-amber-200">$0.00</div>
+        </div>
+        <div class="bg-stone-900/90 border border-teal-500/30 rounded-xl p-2 text-center">
+          <div class="text-[9.5px] text-teal-300 font-semibold">Guests Served</div>
+          <div id="rep-served" class="font-display text-base sm:text-lg font-bold text-teal-200">0</div>
+        </div>
+        <div class="bg-stone-900/90 border border-emerald-400/30 rounded-xl p-2 text-center">
+          <div class="text-[9.5px] text-emerald-300 font-semibold">Perfect (20% Tip)</div>
+          <div id="rep-perfect-serves" class="font-display text-base sm:text-lg font-bold text-emerald-300">0</div>
+        </div>
+        <div class="bg-stone-900/90 border border-sky-500/30 rounded-xl p-2 text-center">
+          <div class="text-[9.5px] text-sky-300 font-semibold">Good (10% Tip)</div>
+          <div id="rep-good-serves" class="font-display text-base sm:text-lg font-bold text-sky-300">0</div>
+        </div>
+        <div class="bg-stone-900/90 border border-rose-500/30 rounded-xl p-2 text-center">
+          <div class="text-[9.5px] text-rose-300 font-semibold">Macro Accuracy</div>
+          <div id="rep-macro-hit" class="font-display text-base sm:text-lg font-bold text-rose-200">0%</div>
+        </div>
+      </div>
+
+      <!-- Key Nutrition 120 Takeaway -->
+      <div class="bg-teal-950/45 border border-teal-500/30 rounded-xl px-3.5 py-2">
+        <ul id="report-bullets" class="text-xs text-stone-200 space-y-1 list-disc pl-4">
+          <!-- Populated dynamically -->
+        </ul>
+      </div>
+
+      <!-- RESTAURANT UPGRADE & DECOR SHOP WITH CATEGORY FILTERS -->
+      <div class="flex flex-col gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-display text-base sm:text-lg font-bold text-amber-300">
+              Restaurant Upgrade &amp; Decor Shop (<span id="shop-owned-count">0/8</span> Unlocked)
+            </h3>
+            <p id="shop-mode-subtitle" class="text-[11px] text-stone-300">
+              Purchase upgrades below — all decor &amp; pets appear immediately on your live restaurant canvas!
+            </p>
+          </div>
+
+          <div class="flex items-center gap-1.5 flex-wrap" id="shop-filter-pills">
+            <button type="button" data-filter="ALL" class="shop-filter-btn game-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500 text-stone-950 border border-amber-200">
+              All (8)
+            </button>
+            <button type="button" data-filter="KITCHEN" class="shop-filter-btn game-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-stone-800 text-stone-200 border border-stone-600">
+              Kitchen (3)
+            </button>
+            <button type="button" data-filter="DECOR" class="shop-filter-btn game-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-stone-800 text-stone-200 border border-stone-600">
+              Decor (3)
+            </button>
+            <button type="button" data-filter="PETS" class="shop-filter-btn game-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-stone-800 text-stone-200 border border-stone-600">
+              Pets (2)
+            </button>
+          </div>
+        </div>
+
+        <div id="shop-upgrades-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 max-h-[285px] overflow-y-auto pr-1">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-2.5 pt-1">
+        <button id="btn-reset-save" type="button" class="game-btn w-full sm:w-auto px-4 py-2.5 rounded-xl bg-stone-900 hover:bg-rose-950 text-stone-400 hover:text-rose-200 text-xs font-bold border border-stone-700">
+          Reset Save
+        </button>
+        <button id="btn-next-day" type="button" class="game-btn w-full sm:w-auto flex-1 py-3.5 px-6 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-teal-500 text-stone-950 font-display font-bold text-lg shadow-xl border border-amber-200">
+          START DAY 2 ➔
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ANATOLIAN TABLE: TURKISH RESTAURANT & NUTRITION
+     * 5-Minute Lunch Shifts · Single-Customer Lifecycle · [ RED | GREEN | RED ] Precision Prep
+     * Sandbox-Safe Storage Wrapper · Cross-Browser Canvas Rounded Rectangles · Guaranteed Start
+     */
+
+    // =========================================================================
+    // 1. SANDBOX-SAFE STORAGE HELPER (NEVER THROWS SecurityError IN IFRAMES)
+    // =========================================================================
+    const memoryStorageFallback = {};
+
+    function safeStorageGet(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch (e) {
+        return Object.prototype.hasOwnProperty.call(memoryStorageFallback, key)
+          ? memoryStorageFallback[key]
+          : null;
+      }
+    }
+
+    function safeStorageSet(key, value) {
+      memoryStorageFallback[key] = value;
+      try {
+        window.localStorage.setItem(key, value);
+      } catch (e) {}
+    }
+
+    function safeStorageRemove(key) {
+      delete memoryStorageFallback[key];
+      try {
+        window.localStorage.removeItem(key);
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 2. SAFE WEB AUDIO API SOUND SYNTHESIZER
+    // =========================================================================
+    class SoundFX {
+      constructor() {
+        this.ctx = null;
+        this.muted = false;
+      }
+      init() {
+        try {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === "suspended") {
+            this.ctx.resume().catch(() => {});
+          }
+        } catch (err) {}
+      }
+      playTone(freq, type, duration, gainVal = 0.14, slideTo = null) {
+        if (this.muted) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
+          gain.gain.setValueAtTime(gainVal, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration);
+        } catch (err) {}
+      }
+      playStartPrep() {
+        this.playTone(392.0, "triangle", 0.1, 0.12, 523.25);
+      }
+      playPerfectGreen() {
+        this.playTone(587.33, "sine", 0.12, 0.15, 880);
+        setTimeout(() => this.playTone(1046.5, "sine", 0.18, 0.15), 70);
+      }
+      playRedZoneWarning() {
+        this.playTone(210, "sawtooth", 0.2, 0.14, 130);
+      }
+      playTeaPour() {
+        this.playTone(1318.5, "sine", 0.15, 0.14, 1567.98);
+        setTimeout(() => this.playTone(1760.0, "sine", 0.22, 0.12), 70);
+      }
+      playServeFanfare() {
+        this.playTone(523.25, "sine", 0.15, 0.16);
+        setTimeout(() => this.playTone(659.25, "sine", 0.15, 0.16), 80);
+        setTimeout(() => this.playTone(783.99, "sine", 0.18, 0.16), 160);
+        setTimeout(() => this.playTone(1046.5, "triangle", 0.34, 0.18), 240);
+      }
+      playCashRegister() {
+        this.playTone(1046.5, "sine", 0.1, 0.15);
+        setTimeout(() => this.playTone(1318.51, "sine", 0.14, 0.16), 70);
+        setTimeout(() => this.playTone(1567.98, "triangle", 0.24, 0.16), 145);
+      }
+      playUpgradePurchase() {
+        this.playTone(440, "triangle", 0.12, 0.15);
+        setTimeout(() => this.playTone(554.37, "triangle", 0.12, 0.15), 80);
+        setTimeout(() => this.playTone(659.25, "triangle", 0.14, 0.16), 160);
+        setTimeout(() => this.playTone(880, "sine", 0.28, 0.18), 240);
+      }
+      playCatMeow() {
+        this.playTone(640, "sine", 0.18, 0.12, 910);
+        setTimeout(() => this.playTone(820, "sine", 0.24, 0.11, 560), 140);
+      }
+      playPuppyYip() {
+        this.playTone(340, "triangle", 0.09, 0.14, 520);
+        setTimeout(() => this.playTone(410, "triangle", 0.11, 0.14, 590), 115);
+      }
+    }
+
+    const sfx = new SoundFX();
+
+    // =========================================================================
+    // 3. 4 TURKISH KITCHEN STATIONS & 12 AUTHENTIC DISHES
+    // =========================================================================
+    const STATIONS = [
+      {
+        id: 0,
+        title: "GRILL STATION",
+        subtitle: "Grilled Mains",
+        needleSpeed: 1.4,
+        dishes: [
+          {
+            id: "chicken_kebab",
+            slotType: "MAIN",
+            name: "Chicken Kebab",
+            shortName: "Chicken Kebab",
+            price: 14,
+            protein: 28,
+            carbs: 4,
+            fibre: 1,
+            calories: 230,
+            sodium: 340,
+            satFat: 2.2,
+            sugar: 1,
+            vegShare: 0.15,
+            proteinShare: 1.0,
+            grainShare: 0,
+            treatShare: 0,
+            icon: "🍢",
+            note: "Chargrilled skinless chicken breast skewers providing lean complete protein with minimal saturated fat."
+          },
+          {
+            id: "grilled_meatballs",
+            slotType: "MAIN",
+            name: "Grilled Meatballs",
+            shortName: "Grilled Meatballs",
+            price: 13,
+            protein: 24,
+            carbs: 8,
+            fibre: 2,
+            calories: 270,
+            sodium: 410,
+            satFat: 4.5,
+            sugar: 1,
+            vegShare: 0.15,
+            proteinShare: 1.0,
+            grainShare: 0.1,
+            treatShare: 0,
+            icon: "🧆",
+            note: "Herb-seasoned Turkish grilled meatballs rich in iron, zinc, and B12."
+          },
+          {
+            id: "spiced_lamb_kebab",
+            slotType: "MAIN",
+            name: "Spiced Lamb Kebab",
+            shortName: "Spiced Lamb Kebab",
+            price: 16,
+            protein: 26,
+            carbs: 5,
+            fibre: 1,
+            calories: 295,
+            sodium: 390,
+            satFat: 5.5,
+            sugar: 1,
+            vegShare: 0.2,
+            proteinShare: 1.0,
+            grainShare: 0,
+            treatShare: 0,
+            icon: "🥩",
+            note: "Sumac and red pepper marinated lamb skewers roasted over live oak embers."
+          }
+        ]
+      },
+      {
+        id: 1,
+        title: "MEZE & OLIVE OIL BAR",
+        subtitle: "Fresh Mezes",
+        needleSpeed: 1.25,
+        dishes: [
+          {
+            id: "stuffed_artichoke",
+            slotType: "MEZE",
+            name: "Stuffed Artichoke",
+            shortName: "Stuffed Artichoke",
+            price: 9,
+            protein: 4,
+            carbs: 16,
+            fibre: 9,
+            calories: 145,
+            sodium: 240,
+            satFat: 1.2,
+            sugar: 3,
+            vegShare: 1.0,
+            proteinShare: 0,
+            grainShare: 0.15,
+            treatShare: 0,
+            icon: "🥬",
+            note: "Aegean olive-oil braised artichoke hearts with peas, carrots, and dill—packed with prebiotic inulin fibre."
+          },
+          {
+            id: "cucumber_yogurt_dip",
+            slotType: "MEZE",
+            name: "Cucumber Yogurt Dip",
+            shortName: "Cucumber Yogurt Dip",
+            price: 7,
+            protein: 8,
+            carbs: 7,
+            fibre: 1,
+            calories: 95,
+            sodium: 180,
+            satFat: 1.5,
+            sugar: 4,
+            vegShare: 0.7,
+            proteinShare: 0.35,
+            grainShare: 0,
+            treatShare: 0,
+            icon: "🥣",
+            note: "Strained probiotic yogurt folded with crisp cucumber, garlic, and dried Anatolian mint."
+          },
+          {
+            id: "roasted_eggplant_salad",
+            slotType: "MEZE",
+            name: "Roasted Eggplant Salad",
+            shortName: "Roasted Eggplant",
+            price: 8,
+            protein: 3,
+            carbs: 14,
+            fibre: 6,
+            calories: 125,
+            sodium: 220,
+            satFat: 1.1,
+            sugar: 4,
+            vegShare: 1.0,
+            proteinShare: 0,
+            grainShare: 0,
+            treatShare: 0,
+            icon: "🍆",
+            note: "Fire-roasted eggplant, bell peppers, tomatoes, and extra-virgin olive oil rich in polyphenols."
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: "SOUP & GRAIN COUNTER",
+        subtitle: "Soups & Grains",
+        needleSpeed: 1.3,
+        dishes: [
+          {
+            id: "red_lentil_soup",
+            slotType: "SOUP",
+            name: "Red Lentil Soup",
+            shortName: "Red Lentil Soup",
+            price: 8,
+            protein: 12,
+            carbs: 26,
+            fibre: 8,
+            calories: 185,
+            sodium: 330,
+            satFat: 1.0,
+            sugar: 2,
+            vegShare: 0.55,
+            proteinShare: 0.35,
+            grainShare: 0.35,
+            treatShare: 0,
+            icon: "🍲",
+            note: "Velvety Anatolian red lentil soup with cumin and lemon—high in soluble fibre and plant protein."
+          },
+          {
+            id: "rice",
+            slotType: "GRAIN",
+            name: "Rice",
+            shortName: "Rice",
+            price: 7,
+            protein: 5,
+            carbs: 34,
+            fibre: 6,
+            calories: 195,
+            sodium: 210,
+            satFat: 1.2,
+            sugar: 1,
+            vegShare: 0.15,
+            proteinShare: 0.1,
+            grainShare: 1.0,
+            treatShare: 0,
+            icon: "🍚",
+            note: "Hearty Turkish pilaf side providing sustained complex carbohydrates and dietary fibre."
+          },
+          {
+            id: "sesame_bread_ring",
+            slotType: "GRAIN",
+            name: "Sesame Bread Ring",
+            shortName: "Sesame Bread Ring",
+            price: 5,
+            protein: 9,
+            carbs: 44,
+            fibre: 4,
+            calories: 245,
+            sodium: 340,
+            satFat: 1.1,
+            sugar: 2,
+            vegShare: 0,
+            proteinShare: 0.1,
+            grainShare: 1.0,
+            treatShare: 0,
+            icon: "🥨",
+            note: "Crisp toasted sesame-crusted bread ring rich in calcium, healthy sesame fats, and complex carbs."
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: "DRINKS & TREATS",
+        subtitle: "Beverages & Dessert",
+        needleSpeed: 1.2,
+        dishes: [
+          {
+            id: "chilled_yogurt_drink",
+            slotType: "DRINK",
+            name: "Chilled Yogurt Drink",
+            shortName: "Yogurt Drink",
+            price: 4,
+            protein: 6,
+            carbs: 8,
+            fibre: 0,
+            calories: 75,
+            sodium: 190,
+            satFat: 1.4,
+            sugar: 5,
+            vegShare: 0.15,
+            proteinShare: 0.35,
+            grainShare: 0.25,
+            treatShare: 0,
+            icon: "🥛",
+            note: "Traditional whipped yogurt drink delivering live probiotics, calcium, and electrolytes with zero added sugar."
+          },
+          {
+            id: "fresh_pomegranate_juice",
+            slotType: "DRINK",
+            name: "Fresh Pomegranate Juice",
+            shortName: "Pomegranate Juice",
+            price: 6,
+            protein: 1,
+            carbs: 24,
+            fibre: 2,
+            calories: 110,
+            sodium: 15,
+            satFat: 0,
+            sugar: 21,
+            vegShare: 0.65,
+            proteinShare: 0,
+            grainShare: 0.25,
+            treatShare: 0,
+            icon: "🧃",
+            note: "Freshly pressed ruby pomegranate juice rich in punicalagin antioxidants and vitamin C."
+          },
+          {
+            id: "pistachio_baklava",
+            slotType: "TREAT",
+            name: "Pistachio Baklava",
+            shortName: "Pistachio Baklava",
+            price: 8,
+            protein: 5,
+            carbs: 38,
+            fibre: 3,
+            calories: 290,
+            sodium: 140,
+            satFat: 6.5,
+            sugar: 24,
+            vegShare: 0,
+            proteinShare: 0,
+            grainShare: 0.1,
+            treatShare: 1.0,
+            icon: "🥮",
+            note: "Flaky phyllo pastry layered with Antep pistachios—high in refined sugar and saturated fat; best enjoyed occasionally."
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 4. 8 PERSISTENT RESTAURANT UPGRADES ($1,200 – $3,600)
+    // =========================================================================
+    const SHOP_UPGRADES = [
+      {
+        id: "iznik_tiles_lamps",
+        category: "DECOR",
+        badge: "Decor · Wall & Lighting",
+        name: "Iznik Tiles & Brass Lamps",
+        cost: 1200,
+        icon: "🏮",
+        desc: "Hand-painted turquoise Iznik ceramic tiles and glowing brass mosaic pendant lamps! Adds +5% guest tip chance."
+      },
+      {
+        id: "wide_zone_grill",
+        category: "KITCHEN",
+        badge: "Kitchen · Grill Station",
+        name: "Wide-Zone Copper Grill",
+        cost: 1450,
+        icon: "🔥",
+        desc: "Widens the center GREEN sweet spot by +35% on all 4 stations for effortless zero-penalty cooking."
+      },
+      {
+        id: "turbo_tea_maker",
+        category: "KITCHEN",
+        badge: "Kitchen · Hospitality",
+        name: "Turbo Copper Tea Maker",
+        cost: 1750,
+        icon: "🫖",
+        desc: "Cuts Complimentary Tea steeping time from 4.0s down to 2.2s and boosts tea patience recovery from +35% to +45%."
+      },
+      {
+        id: "olive_tree_kilim",
+        category: "DECOR",
+        badge: "Decor · Dining Floor",
+        name: "Olive Tree & Anatolian Kilim",
+        cost: 2100,
+        icon: "🫒",
+        desc: "Places a potted olive tree and crimson-gold woven Anatolian rug on the floor; slows guest patience drain by 12%."
+      },
+      {
+        id: "master_chef_apron",
+        category: "KITCHEN",
+        badge: "Kitchen · Precision & Tips",
+        name: "Master Chef Linen Apron",
+        cost: 2450,
+        icon: "👨‍🍳",
+        desc: "Adds +10% guest tip chance, smoother needle oscillation, and +22% Chef movement speed."
+      },
+      {
+        id: "oud_kanun_corner",
+        category: "DECOR",
+        badge: "Decor · Live Music",
+        name: "Live Oud & Kanun Corner",
+        cost: 2800,
+        icon: "🎶",
+        desc: "Adds traditional Turkish musicians with animated floating music notes (♪ ♫) and +$2 menu value per served dish."
+      },
+      {
+        id: "pamuk_van_cat",
+        category: "PETS",
+        badge: "Pet #1 · Turkish Van",
+        name: "Pamuk — Turkish Van Cat",
+        cost: 3200,
+        icon: "🐈",
+        desc: "Fluffy white Turkish Van cat with turquoise & amber eyes roaming the floor! Click to pet for purrs & hearts. +10% guest tip chance."
+      },
+      {
+        id: "karabas_anatolian_pup",
+        category: "PETS",
+        badge: "Pet #2 · Anatolian Pup",
+        name: "Karabaş — Anatolian Pup",
+        cost: 3600,
+        icon: "🐕",
+        desc: "Loyal tan Anatolian pup with floppy ears who wags & hops on Perfect Serves! Click to pet for barks & hearts. +10% guest tip chance."
+      }
+    ];
+
+    const GUEST_PERSONAS = [
+      { name: "University Student", badge: "Exam Focus", portrait: "🧑‍🎓", goal: "Low Glycemic / No Refined Sugar", avoidTreat: true, maxSatFat: 12, maxSodium: 950, shirtColor: "#0284c7", hairColor: "#1c1917" },
+      { name: "Track & Field Athlete", badge: "Recovery Meal", portrait: "🏃‍♀️", goal: "High Protein + Complex Energy", avoidTreat: false, maxSatFat: 12, maxSodium: 950, shirtColor: "#e11d48", hairColor: "#451a03" },
+      { name: "Heart-Health Diner", badge: "Cardio Care", portrait: "👵", goal: "Low Sodium & Low Saturated Fat", avoidTreat: true, maxSatFat: 12, maxSodium: 950, shirtColor: "#0d9488", hairColor: "#d6d3d1" },
+      { name: "Culinary Explorer", badge: "Balanced Plate", portrait: "🧔", goal: "Anatolian 50/25/25 Harmony", avoidTreat: false, maxSatFat: 12, maxSodium: 950, shirtColor: "#d97706", hairColor: "#292524" },
+      { name: "Nutritionist Guest", badge: "Fibre & Micros", portrait: "👩‍⚕️", goal: "Prebiotic Fibre + Antioxidant Balance", avoidTreat: true, maxSatFat: 12, maxSodium: 950, shirtColor: "#7c3aed", hairColor: "#1f2937" }
+    ];
+
+    const MEAL_PATTERNS = [
+      { label: "1 Main + 1 Meze", slots: ["MAIN", "MEZE"] },
+      { label: "1 Main + 1 Meze + 1 Drink", slots: ["MAIN", "MEZE", "DRINK"] },
+      { label: "1 Soup + 1 Main + 1 Drink", slots: ["SOUP", "MAIN", "DRINK"] },
+      { label: "1 Main + 1 Grain + 1 Meze", slots: ["MAIN", "GRAIN", "MEZE"] }
+    ];
+
+    const STATION_LAYOUT = [
+      { id: 0, x: 35,  y: 445, w: 175, h: 125, color: "#991b1b", accent: "#f87171", badge: "1 · GRILL STATION" },
+      { id: 1, x: 230, y: 445, w: 175, h: 125, color: "#065f46", accent: "#34d399", badge: "2 · MEZE BAR" },
+      { id: 2, x: 425, y: 445, w: 175, h: 125, color: "#92400e", accent: "#fbbf24", badge: "3 · SOUP & GRAIN" },
+      { id: 3, x: 620, y: 445, w: 185, h: 125, color: "#075985", accent: "#38bdf8", badge: "4 · DRINKS & TREATS" }
+    ];
+
+    const TEA_MAKER_RECT = { x: 44, y: 245, w: 112, h: 122 };
+    const COUNTER_RECT   = { x: 182, y: 238, w: 280, h: 118 };
+    const TRAY_RECT      = { x: 492, y: 238, w: 308, h: 125 };
+
+    // =========================================================================
+    // 5. PERSISTENT CAREER STATE & APPLICATION RUNTIME STATE
+    // =========================================================================
+    const SAVE_KEY = "anatolian_table_v4";
+    const SHIFT_SECONDS = 300;
+    const LOGICAL_W = 840;
+    const LOGICAL_H = 620;
+
+    const career = {
+      day: 1,
+      wallet: 0,
+      upgrades: []
+    };
+
+    const state = {
+      screen: "START",
+      timeLeft: SHIFT_SECONDS,
+      score: 0,
+      combo: 1,
+      ordersServed: 0,
+      perfectServes: 0,
+      goodServes: 0,
+      macroHits: 0,
+      dayBaseSales: 0,
+      dayTipsEarned: 0,
+      guestsSpawned: 0,
+      selectedStation: 0,
+      selectedDishIndex: [0, 0, 0, 0],
+      tray: [],
+      guest: null,
+      nextGuestDelay: 0,
+      chef: {
+        x: 320,
+        y: 396,
+        targetX: 320,
+        targetY: 396,
+        facing: 1,
+        bob: 0
+      },
+      prepMiniGame: {
+        active: false,
+        stationId: 0,
+        dish: null,
+        needle: 0.5,
+        dir: 1,
+        speed: 1.35,
+        elapsed: 0
+      },
+      teaState: {
+        brewing: false,
+        timer: 0,
+        duration: 4.0,
+        steamTimer: 0
+      },
+      flyingItems: [],
+      flyingTeas: [],
+      particles: [],
+      floatingTexts: [],
+      musicNotes: [],
+      pets: {
+        cat: { x: 250, y: 416, targetX: 480, dir: 1, bob: 0, waitTimer: 1.5 },
+        pup: { x: 560, y: 414, wagPhase: 0, jumpTimer: 0 }
+      },
+      shopFilter: "ALL",
+      shopPreviewOnly: false,
+      animTime: 0,
+      lastTimestamp: 0
+    };
+
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function loadCareer() {
+      try {
+        const raw = safeStorageGet(SAVE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (typeof parsed.day === "number" && parsed.day >= 1) career.day = parsed.day;
+          if (typeof parsed.wallet === "number" && parsed.wallet >= 0) career.wallet = parsed.wallet;
+          if (Array.isArray(parsed.upgrades)) {
+            career.upgrades = parsed.upgrades.filter((id) => SHOP_UPGRADES.some((u) => u.id === id));
+          }
+        }
+      } catch (err) {}
+    }
+
+    function saveCareer() {
+      try {
+        safeStorageSet(SAVE_KEY, JSON.stringify({
+          day: career.day,
+          wallet: Math.round(career.wallet * 100) / 100,
+          upgrades: career.upgrades
+        }));
+      } catch (err) {}
+      updateStartSavedSummary();
+    }
+
+    function hasUpgrade(id) {
+      return career.upgrades.includes(id);
+    }
+
+    function getDishPrice(dish) {
+      return dish.price + (hasUpgrade("oud_kanun_corner") ? 2 : 0);
+    }
+
+    function getBonusTipChance() {
+      let bonus = 0;
+      if (hasUpgrade("iznik_tiles_lamps")) bonus += 0.05;
+      if (hasUpgrade("master_chef_apron")) bonus += 0.10;
+      if (hasUpgrade("pamuk_van_cat")) bonus += 0.10;
+      if (hasUpgrade("karabas_anatolian_pup")) bonus += 0.10;
+      return bonus;
+    }
+
+    function getTeaSteepDuration() {
+      return hasUpgrade("turbo_tea_maker") ? 2.2 : 4.0;
+    }
+
+    function getTeaPatienceBoost() {
+      return hasUpgrade("turbo_tea_maker") ? 0.45 : 0.35;
+    }
+
+    function getGreenZoneHalfWidth() {
+      return hasUpgrade("wide_zone_grill") ? 0.2025 : 0.15;
+    }
+
+    // =========================================================================
+    // 6. CROSS-BROWSER CANVAS ROUNDED RECTANGLE & RETINA SCALING
+    // =========================================================================
+    function drawRoundRect(c, x, y, w, h, r) {
+      const radius = Math.max(0, Math.min(r, Math.min(w, h) / 2));
+      c.beginPath();
+      c.moveTo(x + radius, y);
+      c.lineTo(x + w - radius, y);
+      c.quadraticCurveTo(x + w, y, x + w, y + radius);
+      c.lineTo(x + w, y + h - radius);
+      c.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+      c.lineTo(x + radius, y + h);
+      c.quadraticCurveTo(x, y + h, x, y + h - radius);
+      c.lineTo(x, y + radius);
+      c.quadraticCurveTo(x, y, x + radius, y);
+      c.closePath();
+    }
+
+    function resizeCanvas() {
+      const wrap = document.getElementById("canvas-wrapper");
+      if (!wrap || !canvas || !ctx) return;
+      const rect = wrap.getBoundingClientRect();
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const cssW = Math.max(320, rect.width || 840);
+      const cssH = Math.max(240, rect.height || 620);
+      canvas.width = Math.round(cssW * dpr);
+      canvas.height = Math.round(cssH * dpr);
+      ctx.setTransform(canvas.width / LOGICAL_W, 0, 0, canvas.height / LOGICAL_H, 0, 0);
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+
+    // =========================================================================
+    // 7. MATHEMATICALLY SOLVABLE SINGLE GUEST SPAWNER
+    // =========================================================================
+    function getDishesBySlotType(slotType) {
+      const list = [];
+      for (const st of STATIONS) {
+        for (const d of st.dishes) {
+          if (d.slotType === slotType) list.push(d);
+        }
+      }
+      return list;
+    }
+
+    function spawnSingleGuest() {
+      state.guestsSpawned += 1;
+      const persona = GUEST_PERSONAS[(state.guestsSpawned - 1) % GUEST_PERSONAS.length];
+      const pattern = MEAL_PATTERNS[Math.floor(Math.random() * MEAL_PATTERNS.length)];
+
+      // Pick a genuine, mathematically solvable combo matching the pattern slots
+      let sumP = 0;
+      let sumC = 0;
+      let sumF = 0;
+      for (const slot of pattern.slots) {
+        const pool = getDishesBySlotType(slot);
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        sumP += pick.protein;
+        sumC += pick.carbs;
+        sumF += pick.fibre;
+      }
+
+      const basePatience = 92;
+      const patienceMult = hasUpgrade("olive_tree_kilim") ? 1.14 : 1.0;
+      const maxPatience = Math.round(basePatience * patienceMult);
+
+      state.guest = {
+        id: state.guestsSpawned,
+        persona,
+        patternLabel: pattern.label,
+        targetProteinMin: Math.max(4, sumP - 5),
+        targetProteinMax: sumP + 5,
+        targetCarbsMin: Math.max(4, sumC - 6),
+        targetCarbsMax: sumC + 6,
+        targetFibreMin: Math.max(2, sumF - 2),
+        x: 680,
+        targetX: 322,
+        phase: "ENTERING",
+        exitResult: null,
+        patience: maxPatience,
+        maxPatience,
+        bob: 0,
+        teaServed: false
+      };
+
+      updateAllHUD();
+    }
+
+    // =========================================================================
+    // 8. TRAY MACRO TOTALS & NUTRITION EVALUATION
+    // =========================================================================
+    function getTrayTotals() {
+      let price = 0;
+      let protein = 0;
+      let carbs = 0;
+      let fibre = 0;
+      let calories = 0;
+      let sodium = 0;
+      let satFat = 0;
+      let sugar = 0;
+      let vegShare = 0;
+      let proteinShare = 0;
+      let grainShare = 0;
+      let treatShare = 0;
+      let allGreenPrep = state.tray.length > 0;
+
+      for (const item of state.tray) {
+        price += item.price;
+        protein += item.protein;
+        carbs += item.carbs;
+        fibre += item.fibre;
+        calories += item.calories;
+        sodium += item.sodium;
+        satFat += item.satFat;
+        sugar += item.sugar;
+        vegShare += item.vegShare;
+        proteinShare += item.proteinShare;
+        grainShare += item.grainShare;
+        treatShare += item.treatShare;
+        if (!item.perfectPrep) allGreenPrep = false;
+      }
+
+      const totalShare = vegShare + proteinShare + grainShare + treatShare;
+      let plateScore = 0;
+      if (totalShare > 0) {
+        const vPct = vegShare / totalShare;
+        const pPct = proteinShare / totalShare;
+        const gPct = grainShare / totalShare;
+        const tPct = treatShare / totalShare;
+        const diff = Math.abs(vPct - 0.5) + Math.abs(pPct - 0.25) + Math.abs(gPct - 0.25) + tPct * 0.6;
+        plateScore = Math.max(0, Math.min(100, Math.round((1 - diff / 1.35) * 100)));
+      }
+
+      return {
+        price,
+        protein,
+        carbs,
+        fibre,
+        calories,
+        sodium,
+        satFat: Math.round(satFat * 10) / 10,
+        sugar,
+        vegShare,
+        proteinShare,
+        grainShare,
+        treatShare,
+        totalShare,
+        plateScore,
+        allGreenPrep
+      };
+    }
+
+    function evaluateTrayAgainstGuest(totals, guest) {
+      if (!guest || state.tray.length === 0) {
+        return {
+          tier: "OFF_TARGET",
+          proteinOk: false,
+          carbsOk: false,
+          fibreOk: false,
+          windowsMet: 0,
+          healthyLimits: false,
+          treatPenalty: false
+        };
+      }
+
+      const proteinOk = totals.protein >= guest.targetProteinMin && totals.protein <= guest.targetProteinMax;
+      const carbsOk = totals.carbs >= guest.targetCarbsMin && totals.carbs <= guest.targetCarbsMax;
+      const fibreOk = totals.fibre >= guest.targetFibreMin;
+      const windowsMet = (proteinOk ? 1 : 0) + (carbsOk ? 1 : 0) + (fibreOk ? 1 : 0);
+
+      const treatPenalty = guest.persona.avoidTreat && state.tray.some((i) => i.slotType === "TREAT");
+      const healthyLimits = totals.satFat <= guest.persona.maxSatFat && totals.sodium <= guest.persona.maxSodium && !treatPenalty;
+
+      const proteinNear = totals.protein >= guest.targetProteinMin - 4 && totals.protein <= guest.targetProteinMax + 4;
+      const carbsNear = totals.carbs >= guest.targetCarbsMin - 4 && totals.carbs <= guest.targetCarbsMax + 4;
+      const fibreNear = totals.fibre >= guest.targetFibreMin - 4;
+      const nearWindows = (proteinNear ? 1 : 0) + (carbsNear ? 1 : 0) + (fibreNear ? 1 : 0);
+
+      let tier = "OFF_TARGET";
+      if (windowsMet === 3 && totals.allGreenPrep && healthyLimits) {
+        tier = "PERFECT";
+      } else if ((windowsMet === 3 || (windowsMet >= 2 && nearWindows === 3 && totals.allGreenPrep)) && !treatPenalty) {
+        tier = "GOOD";
+      }
+
+      return {
+        tier,
+        proteinOk,
+        carbsOk,
+        fibreOk,
+        windowsMet,
+        healthyLimits,
+        treatPenalty
+      };
+    }
+
+    // =========================================================================
+    // 9. [ RED | GREEN | RED ] PRECISION MINI-GAME & DISH PLATING
+    // =========================================================================
+    function selectStationAndDish(stationId, dishIdx = null) {
+      state.selectedStation = stationId;
+      if (dishIdx !== null) state.selectedDishIndex[stationId] = dishIdx;
+      const st = STATION_LAYOUT[stationId];
+      state.chef.targetX = st.x + st.w * 0.5;
+      state.chef.targetY = 396;
+      renderStationControls();
+    }
+
+    function startDishPrep(stationId, dishIdx) {
+      if (state.screen !== "PLAYING") return;
+      if (state.prepMiniGame.active) return;
+
+      if (state.tray.length >= 4) {
+        sfx.playRedZoneWarning();
+        spawnFloatingText(TRAY_RECT.x + 150, TRAY_RECT.y - 10, "Copper Tray Full (Max 4)!", "#f87171");
+        return;
+      }
+
+      selectStationAndDish(stationId, dishIdx);
+      const station = STATIONS[stationId];
+      const dish = station.dishes[dishIdx];
+      const speedMult = hasUpgrade("master_chef_apron") ? 0.88 : 1.0;
+
+      state.prepMiniGame = {
+        active: true,
+        stationId,
+        dish,
+        needle: 0.08,
+        dir: 1,
+        speed: station.needleSpeed * speedMult,
+        elapsed: 0
+      };
+
+      sfx.playStartPrep();
+      renderStationControls();
+    }
+
+    function lockDishPrep() {
+      const mg = state.prepMiniGame;
+      if (!mg.active || !mg.dish) return;
+      if (mg.elapsed < 0.15) return;
+
+      const halfGreen = getGreenZoneHalfWidth();
+      const inGreen = Math.abs(mg.needle - 0.5) <= halfGreen;
+      const dish = mg.dish;
+      const st = STATION_LAYOUT[mg.stationId];
+
+      const platedItem = {
+        uid: Date.now() + Math.random(),
+        id: dish.id,
+        slotType: dish.slotType,
+        name: dish.name,
+        shortName: dish.shortName,
+        icon: dish.icon,
+        price: getDishPrice(dish),
+        protein: dish.protein,
+        carbs: dish.carbs,
+        fibre: dish.fibre,
+        calories: dish.calories,
+        sodium: dish.sodium + (inGreen ? 0 : 150),
+        satFat: dish.satFat + (inGreen ? 0 : 3.0),
+        sugar: dish.sugar,
+        vegShare: dish.vegShare,
+        proteinShare: dish.proteinShare,
+        grainShare: dish.grainShare,
+        treatShare: dish.treatShare,
+        perfectPrep: inGreen
+      };
+
+      mg.active = false;
+      mg.dish = null;
+
+      const slotIdx = state.tray.length;
+      const targetX = TRAY_RECT.x + 48 + (slotIdx % 2) * 82;
+      const targetY = TRAY_RECT.y + 44 + Math.floor(slotIdx / 2) * 44;
+
+      state.flyingItems.push({
+        icon: platedItem.icon,
+        startX: st.x + st.w * 0.5,
+        startY: st.y - 12,
+        targetX,
+        targetY,
+        progress: 0,
+        platedItem
+      });
+
+      if (inGreen) {
+        sfx.playPerfectGreen();
+        spawnFloatingText(st.x + st.w * 0.5, st.y - 34, "PERFECT PREP! +0 Penalty", "#34d399");
+        spawnBurst(st.x + st.w * 0.5, st.y - 14, "#34d399", 14);
+      } else {
+        sfx.playRedZoneWarning();
+        const label = mg.needle < 0.5 ? "RUSHED! +3g Sat Fat / +150mg Na" : "OVERCOOKED! +3g Sat Fat / +150mg Na";
+        spawnFloatingText(st.x + st.w * 0.5, st.y - 34, label, "#fb7185");
+        spawnBurst(st.x + st.w * 0.5, st.y - 14, "#fb7185", 10);
+      }
+
+      renderStationControls();
+    }
+
+    function removeTrayItem(index) {
+      if (index >= 0 && index < state.tray.length) {
+        state.tray.splice(index, 1);
+        updateAllHUD();
+      }
+    }
+
+    function clearTray() {
+      if (state.tray.length === 0) return;
+      state.tray = [];
+      updateAllHUD();
+    }
+
+    // =========================================================================
+    // 10. COMPLIMENTARY TURKISH TEA MAKER (4.0s / 2.2s BREW, NO MINI-GAME)
+    // =========================================================================
+    function triggerComplimentaryTea() {
+      if (state.screen !== "PLAYING") return;
+      if (!state.guest || state.guest.phase !== "WAITING") {
+        spawnFloatingText(TEA_MAKER_RECT.x + 56, TEA_MAKER_RECT.y - 12, "Wait for Guest at Counter!", "#fbbf24");
+        return;
+      }
+      if (state.teaState.brewing) {
+        spawnFloatingText(TEA_MAKER_RECT.x + 56, TEA_MAKER_RECT.y - 12, "Tea Already Steeping...", "#38bdf8");
+        return;
+      }
+
+      state.teaState.brewing = true;
+      state.teaState.duration = getTeaSteepDuration();
+      state.teaState.timer = state.teaState.duration;
+      state.chef.targetX = TEA_MAKER_RECT.x + 65;
+      state.chef.targetY = 392;
+
+      sfx.playStartPrep();
+      spawnFloatingText(TEA_MAKER_RECT.x + 56, TEA_MAKER_RECT.y - 16, `Steeping Tea (${state.teaState.duration.toFixed(1)}s)...`, "#fbbf24");
+      updateAllHUD();
+    }
+
+    function completeTeaBrew() {
+      state.teaState.brewing = false;
+      state.teaState.timer = 0;
+
+      if (!state.guest || state.guest.phase === "EXITING") {
+        updateAllHUD();
+        return;
+      }
+
+      const boostPct = getTeaPatienceBoost();
+      state.flyingTeas.push({
+        startX: TEA_MAKER_RECT.x + 56,
+        startY: TEA_MAKER_RECT.y + 30,
+        targetX: state.guest.x,
+        targetY: 165,
+        progress: 0,
+        boostPct
+      });
+
+      sfx.playTeaPour();
+      updateAllHUD();
+    }
+
+    // =========================================================================
+    // 11. SERVE ORDER & PROBABILISTIC TIPPING MECHANIC
+    // =========================================================================
+    function serveOrder() {
+      if (state.screen !== "PLAYING") return;
+      if (!state.guest || state.guest.phase !== "WAITING") {
+        spawnFloatingText(COUNTER_RECT.x + 140, COUNTER_RECT.y - 12, "Guest is still walking in!", "#fbbf24");
+        return;
+      }
+      if (state.tray.length === 0) {
+        sfx.playRedZoneWarning();
+        spawnFloatingText(TRAY_RECT.x + 150, TRAY_RECT.y - 12, "Plate at least 1 dish first!", "#f87171");
+        return;
+      }
+
+      const totals = getTrayTotals();
+      const evalRes = evaluateTrayAgainstGuest(totals, state.guest);
+      const baseSales = totals.price;
+      const bonusTipProb = getBonusTipChance();
+
+      let tipAmount = 0;
+      let scoreGain = 0;
+      let bannerMsg = "";
+      let bannerColor = "#34d399";
+
+      if (evalRes.tier === "PERFECT") {
+        state.perfectServes += 1;
+        state.macroHits += 1;
+        state.combo += 1;
+        scoreGain = 260 + state.combo * 35;
+
+        const effectiveChance = Math.min(0.95, 0.60 + bonusTipProb);
+        const leftTip = Math.random() < effectiveChance;
+        if (leftTip) {
+          tipAmount = Math.round(baseSales * 0.20 * 100) / 100;
+          bannerMsg = `PERFECT SERVE! +$${baseSales.toFixed(0)} Meal +$${tipAmount.toFixed(2)} Tip (20%)`;
+        } else {
+          bannerMsg = `PERFECT SERVE! +$${baseSales.toFixed(0)} Meal (No Tip Left)`;
+        }
+        bannerColor = "#34d399";
+
+        if (hasUpgrade("karabas_anatolian_pup")) {
+          state.pets.pup.jumpTimer = 1.4;
+          sfx.playPuppyYip();
+        }
+      } else if (evalRes.tier === "GOOD") {
+        state.goodServes += 1;
+        state.macroHits += 1;
+        state.combo += 1;
+        scoreGain = 150 + state.combo * 20;
+
+        const effectiveChance = Math.min(0.90, 0.30 + bonusTipProb);
+        const leftTip = Math.random() < effectiveChance;
+        if (leftTip) {
+          tipAmount = Math.round(baseSales * 0.10 * 100) / 100;
+          bannerMsg = `GOOD SERVE! +$${baseSales.toFixed(0)} Meal +$${tipAmount.toFixed(2)} Tip (10%)`;
+        } else {
+          bannerMsg = `GOOD SERVE! +$${baseSales.toFixed(0)} Meal (No Tip Left)`;
+        }
+        bannerColor = "#38bdf8";
+      } else {
+        state.combo = 1;
+        scoreGain = 45;
+        bannerMsg = evalRes.treatPenalty
+          ? `SUGAR SPIKE! +$${baseSales.toFixed(0)} Meal (No Tip — Avoid Treats!)`
+          : `OFF-TARGET MACROS! +$${baseSales.toFixed(0)} Meal (No Tip Left)`;
+        bannerColor = "#fbbf24";
+      }
+
+      state.ordersServed += 1;
+      state.score += scoreGain;
+      state.dayBaseSales += baseSales;
+      state.dayTipsEarned += tipAmount;
+      career.wallet += baseSales + tipAmount;
+      saveCareer();
+
+      if (tipAmount > 0) {
+        sfx.playCashRegister();
+      } else {
+        sfx.playServeFanfare();
+      }
+
+      spawnBurst(state.guest.x, 155, bannerColor, evalRes.tier === "PERFECT" ? 22 : 12);
+      spawnFloatingText(state.guest.x, 110, bannerMsg, bannerColor, 2.5);
+
+      state.guest.exitResult = evalRes.tier;
+      state.guest.phase = "EXITING";
+      state.guest.targetX = 580;
+      state.tray = [];
+      state.prepMiniGame.active = false;
+
+      updateAllHUD();
+    }
+
+    // =========================================================================
+    // 12. PARTICLES & FLOATING TEXT HELPERS
+    // =========================================================================
+    function spawnFloatingText(x, y, text, color = "#ffffff", duration = 1.65) {
+      state.floatingTexts.push({ x, y, text, color, life: duration, maxLife: duration });
+    }
+
+    function spawnBurst(x, y, color, count = 12) {
+      for (let i = 0; i < count; i++) {
+        const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+        const spd = 45 + Math.random() * 95;
+        state.particles.push({
+          x,
+          y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 35,
+          color,
+          size: 3 + Math.random() * 3.5,
+          life: 0.75 + Math.random() * 0.35
+        });
+      }
+    }
+
+    // =========================================================================
+    // 13. GUARANTEED SHIFT START, PAUSE, END-OF-DAY REPORT & UPGRADE SHOP
+    // =========================================================================
+    function startShift() {
+      try {
+        sfx.init();
+      } catch (e) {}
+
+      state.screen = "PLAYING";
+      state.timeLeft = SHIFT_SECONDS;
+      state.score = 0;
+      state.combo = 1;
+      state.ordersServed = 0;
+      state.perfectServes = 0;
+      state.goodServes = 0;
+      state.macroHits = 0;
+      state.dayBaseSales = 0;
+      state.dayTipsEarned = 0;
+      state.guestsSpawned = 0;
+      state.tray = [];
+      state.flyingItems = [];
+      state.flyingTeas = [];
+      state.floatingTexts = [];
+      state.particles = [];
+      state.prepMiniGame.active = false;
+      state.teaState.brewing = false;
+      state.teaState.timer = 0;
+      state.lastTimestamp = 0;
+
+      const startModal = document.getElementById("modal-start");
+      const pauseModal = document.getElementById("modal-pause");
+      const gameoverModal = document.getElementById("modal-gameover");
+      const guideModal = document.getElementById("modal-guide");
+      if (startModal) startModal.classList.add("hidden");
+      if (pauseModal) pauseModal.classList.add("hidden");
+      if (gameoverModal) gameoverModal.classList.add("hidden");
+      if (guideModal) guideModal.classList.add("hidden");
+
+      resizeCanvas();
+      spawnSingleGuest();
+      renderStationControls();
+      updateAllHUD();
+    }
+
+    window.startShift = startShift;
+
+    function finishDayShift() {
+      state.screen = "REPORT";
+      state.prepMiniGame.active = false;
+      state.shopPreviewOnly = false;
+      sfx.playServeFanfare();
+
+      const accuracy = state.ordersServed > 0 ? Math.round((state.macroHits / state.ordersServed) * 100) : 0;
+      let grade = "B";
+      if (state.ordersServed >= 10 && accuracy >= 85) grade = "A+";
+      else if (state.ordersServed >= 7 && accuracy >= 75) grade = "A";
+      else if (state.ordersServed >= 5 && accuracy >= 60) grade = "B+";
+      else if (state.ordersServed < 3) grade = "C";
+
+      document.getElementById("report-day-pill").textContent = `Day ${career.day} Complete · Nutrition 120 Report`;
+      document.getElementById("report-grade").textContent = `Grade: ${grade}`;
+      document.getElementById("report-modal-heading").textContent = "End-of-Day Nutrition Report & Restaurant Upgrade Shop";
+      document.getElementById("shop-mode-subtitle").textContent = "Purchase upgrades below — all decor & pets appear immediately on your live restaurant canvas!";
+
+      document.getElementById("rep-base-sales").textContent = `$${state.dayBaseSales.toFixed(2)}`;
+      document.getElementById("rep-tips-earned").textContent = `$${state.dayTipsEarned.toFixed(2)}`;
+      document.getElementById("rep-served").textContent = `${state.ordersServed}`;
+      document.getElementById("rep-perfect-serves").textContent = `${state.perfectServes}`;
+      document.getElementById("rep-good-serves").textContent = `${state.goodServes}`;
+      document.getElementById("rep-macro-hit").textContent = `${accuracy}%`;
+
+      const bonusTipPct = Math.round(getBonusTipChance() * 100);
+      const bullets = [
+        `Anatolian Balanced Plate Principle: Pairing 50% olive-oil vegetables/mezes with 25% lean grilled protein and 25% whole grains stabilizes post-meal blood glucose while maximizing prebiotic fibre.`,
+        `Precision Prep & Sodium/Fat Control: Locking dishes in the center GREEN zone prevented +3g saturated fat and +150mg sodium penalties per dish.`,
+        `Hospitality Tipping Odds: Perfect Serves currently have a ${Math.min(95, 60 + bonusTipPct)}% chance of a 20% tip, and Good Serves have a ${Math.min(90, 30 + bonusTipPct)}% chance of a 10% tip.`
+      ];
+      document.getElementById("report-bullets").innerHTML = bullets.map((b) => `<li>${b}</li>`).join("");
+
+      const nextBtn = document.getElementById("btn-next-day");
+      nextBtn.textContent = `START DAY ${career.day + 1} ➔`;
+      nextBtn.onclick = () => {
+        career.day += 1;
+        saveCareer();
+        startShift();
+      };
+
+      renderShopUpgrades();
+      document.getElementById("modal-gameover").classList.remove("hidden");
+    }
+
+    function openMidShiftUpgradePreview() {
+      if (state.screen === "PLAYING") {
+        state.screen = "PAUSED";
+      }
+      state.shopPreviewOnly = true;
+      document.getElementById("report-day-pill").textContent = `Day ${career.day} · Restaurant Upgrade Shop`;
+      document.getElementById("report-grade").textContent = `Wallet: $${career.wallet.toFixed(2)}`;
+      document.getElementById("report-modal-heading").textContent = "Restaurant Upgrades, Turkish Decor & Pets";
+      document.getElementById("shop-mode-subtitle").textContent = "Buy unlocked upgrades anytime with your Wallet balance — changes appear immediately on canvas!";
+
+      document.getElementById("rep-base-sales").textContent = `$${state.dayBaseSales.toFixed(2)}`;
+      document.getElementById("rep-tips-earned").textContent = `$${state.dayTipsEarned.toFixed(2)}`;
+      document.getElementById("rep-served").textContent = `${state.ordersServed}`;
+      document.getElementById("rep-perfect-serves").textContent = `${state.perfectServes}`;
+      document.getElementById("rep-good-serves").textContent = `${state.goodServes}`;
+      const acc = state.ordersServed > 0 ? Math.round((state.macroHits / state.ordersServed) * 100) : 0;
+      document.getElementById("rep-macro-hit").textContent = `${acc}%`;
+
+      const nextBtn = document.getElementById("btn-next-day");
+      nextBtn.textContent = "BACK TO RESTAURANT ➔";
+      nextBtn.onclick = () => {
+        document.getElementById("modal-gameover").classList.add("hidden");
+        if (document.getElementById("modal-start").classList.contains("hidden")) {
+          state.screen = "PLAYING";
+        }
+      };
+
+      renderShopUpgrades();
+      document.getElementById("modal-gameover").classList.remove("hidden");
+    }
+
+    function renderShopUpgrades() {
+      document.getElementById("shop-wallet-balance").textContent = `$${career.wallet.toFixed(2)}`;
+      document.getElementById("shop-owned-count").textContent = `${career.upgrades.length}/${SHOP_UPGRADES.length}`;
+
+      const grid = document.getElementById("shop-upgrades-grid");
+      const filtered = state.shopFilter === "ALL"
+        ? SHOP_UPGRADES
+        : SHOP_UPGRADES.filter((u) => u.category === state.shopFilter);
+
+      grid.innerHTML = filtered.map((u) => {
+        const owned = hasUpgrade(u.id);
+        const canAfford = career.wallet >= u.cost;
+        let btnHtml = "";
+        if (owned) {
+          btnHtml = `<div class="w-full py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-display font-bold text-xs text-center">✓ UNLOCKED</div>`;
+        } else if (canAfford) {
+          btnHtml = `<button type="button" data-buy-id="${u.id}" class="buy-upgrade-btn game-btn w-full py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-emerald-400 text-stone-950 font-display font-bold text-xs shadow border border-amber-200">BUY · $${u.cost.toLocaleString()}</button>`;
+        } else {
+          btnHtml = `<button type="button" disabled class="w-full py-1.5 rounded-xl bg-stone-800/90 border border-stone-700 text-stone-400 font-display font-bold text-xs cursor-not-allowed">NEED $${u.cost.toLocaleString()}</button>`;
+        }
+
+        return `
+          <div class="rounded-2xl p-2.5 border ${owned ? "bg-emerald-950/35 border-emerald-500/45" : "bg-stone-900/95 border-amber-500/30"} flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <span class="text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded bg-white/10 text-amber-200">${u.badge}</span>
+                <span class="text-lg leading-none">${u.icon}</span>
+              </div>
+              <div class="font-display text-sm font-bold text-white leading-snug">${u.name}</div>
+              <p class="text-[10.5px] text-stone-300 leading-snug mt-1">${u.desc}</p>
+            </div>
+            ${btnHtml}
+          </div>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".buy-upgrade-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-buy-id");
+          const item = SHOP_UPGRADES.find((x) => x.id === id);
+          if (!item || hasUpgrade(item.id) || career.wallet < item.cost) return;
+          career.wallet -= item.cost;
+          career.upgrades.push(item.id);
+          saveCareer();
+          sfx.playUpgradePurchase();
+          if (item.id === "pamuk_van_cat") sfx.playCatMeow();
+          if (item.id === "karabas_anatolian_pup") sfx.playPuppyYip();
+          updateAllHUD();
+          renderShopUpgrades();
+        });
+      });
+    }
+
+    // =========================================================================
+    // 14. HUD & STATION DOM RENDERING
+    // =========================================================================
+    function updateStartSavedSummary() {
+      const el = document.getElementById("start-saved-summary");
+      if (el) {
+        el.textContent = `Day ${career.day} · Wallet: $${career.wallet.toFixed(2)} · ${career.upgrades.length}/${SHOP_UPGRADES.length} Upgrades`;
+      }
+      const startBtn = document.getElementById("btn-start-game");
+      if (startBtn) {
+        startBtn.textContent = `START DAY ${career.day} SHIFT (05:00)`;
+      }
+    }
+
+    function renderStationControls() {
+      document.querySelectorAll(".station-tab").forEach((tab) => {
+        const idx = Number(tab.getAttribute("data-station"));
+        if (idx === state.selectedStation) {
+          tab.classList.add("border-2", "border-amber-400", "ring-2", "ring-amber-400/30");
+          tab.classList.remove("border-stone-700");
+        } else {
+          tab.classList.remove("border-2", "border-amber-400", "ring-2", "ring-amber-400/30");
+          tab.classList.add("border-stone-700");
+        }
+      });
+
+      const station = STATIONS[state.selectedStation];
+      const activeIdx = state.selectedDishIndex[state.selectedStation];
+      const cardsWrap = document.getElementById("dish-selector-cards");
+
+      cardsWrap.innerHTML = station.dishes.map((d, i) => {
+        const isSelected = i === activeIdx;
+        const price = getDishPrice(d);
+        return `
+          <button type="button" data-dish-idx="${i}" class="dish-card game-btn rounded-xl p-2 text-left border ${isSelected ? "border-amber-400 bg-amber-950/60" : "border-stone-700 bg-stone-900/90"} flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-base leading-none">${d.icon}</span>
+              <span class="text-[10px] font-extrabold text-emerald-300 bg-emerald-950/90 px-1.5 py-0.5 rounded border border-emerald-500/35">$${price}</span>
+            </div>
+            <div class="font-display text-xs font-bold text-white leading-tight mt-1 truncate">${d.shortName}</div>
+            <div class="text-[9.5px] font-bold text-amber-200/90 mt-0.5">
+              ${d.protein}g P · ${d.carbs}g C · ${d.fibre}g F
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      cardsWrap.querySelectorAll(".dish-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const dIdx = Number(card.getAttribute("data-dish-idx"));
+          if (state.prepMiniGame.active) {
+            lockDishPrep();
+          } else {
+            startDishPrep(state.selectedStation, dIdx);
+          }
+        });
+      });
+
+      const mgBanner = document.getElementById("hud-minigame-banner");
+      const prepBtn = document.getElementById("btn-prep");
+      const prepLabel = document.getElementById("btn-prep-label");
+      const prepSub = document.getElementById("btn-prep-sub");
+
+      if (state.prepMiniGame.active && state.prepMiniGame.dish) {
+        mgBanner.classList.remove("hidden");
+        document.getElementById("hud-mg-dish-label").textContent =
+          `Prepping ${state.prepMiniGame.dish.name} — Stop needle in the center GREEN zone!`;
+
+        const halfGreen = getGreenZoneHalfWidth();
+        const greenPct = Math.round(halfGreen * 2 * 100);
+        const sidePct = (100 - greenPct) / 2;
+        document.getElementById("hud-mg-red-left").style.width = `${sidePct}%`;
+        document.getElementById("hud-mg-green").style.width = `${greenPct}%`;
+        document.getElementById("hud-mg-red-right").style.width = `${sidePct}%`;
+
+        prepLabel.textContent = "LOCK GREEN!";
+        prepSub.textContent = "[SPACE / E]";
+        prepBtn.className = "w-full game-btn rounded-xl px-2 py-2 bg-gradient-to-r from-emerald-400 to-teal-400 text-stone-950 font-display font-bold text-xs shadow-lg border-2 border-white flex flex-col items-center justify-center animate-pulse";
+      } else {
+        mgBanner.classList.add("hidden");
+        const dish = station.dishes[activeIdx];
+        prepLabel.textContent = `PREP ${dish.shortName.toUpperCase()}`;
+        prepSub.textContent = "[SPACE / E]";
+        prepBtn.className = "w-full game-btn rounded-xl px-2 py-2 bg-gradient-to-r from-amber-500 to-orange-600 text-stone-950 font-display font-bold text-xs shadow-lg border border-amber-300 flex flex-col items-center justify-center";
+      }
+    }
+
+    function updateAllHUD() {
+      document.getElementById("hud-day").textContent = `Day ${career.day}`;
+      document.getElementById("hud-wallet").textContent = `$${career.wallet.toFixed(2)}`;
+
+      const mins = Math.floor(Math.max(0, state.timeLeft) / 60);
+      const secs = Math.floor(Math.max(0, state.timeLeft) % 60);
+      document.getElementById("hud-timer").textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+
+      document.getElementById("hud-score").textContent = `${state.score}`;
+      document.getElementById("hud-orders").textContent = `${state.ordersServed}`;
+      document.getElementById("hud-combo").textContent = `x${state.combo}`;
+
+      const totals = getTrayTotals();
+      const g = state.guest;
+
+      if (g) {
+        const statusText = g.phase === "ENTERING"
+          ? `Guest #${g.id} · Walking In`
+          : g.phase === "EXITING"
+            ? `Guest #${g.id} · Departing`
+            : `Guest #${g.id} · At Counter`;
+        document.getElementById("cust-status-pill").textContent = statusText;
+        document.getElementById("cust-pattern-badge").textContent = `Order Pattern: ${g.patternLabel}`;
+        document.getElementById("cust-portrait").textContent = g.persona.portrait;
+        document.getElementById("cust-name").textContent = g.persona.name;
+        document.getElementById("cust-badge").textContent = g.persona.badge;
+        document.getElementById("cust-goal").textContent = g.persona.goal;
+
+        const patPct = Math.max(0, Math.min(100, Math.round((g.patience / g.maxPatience) * 100)));
+        const patText = document.getElementById("cust-patience-text");
+        const patBar = document.getElementById("cust-patience-bar");
+        patText.textContent = `${patPct}%`;
+        patBar.style.width = `${patPct}%`;
+
+        if (patPct > 50) {
+          patText.className = "font-display text-sm font-bold text-emerald-400";
+          patBar.className = "h-full bg-emerald-400 transition-all duration-150";
+        } else if (patPct > 25) {
+          patText.className = "font-display text-sm font-bold text-amber-400";
+          patBar.className = "h-full bg-amber-400 transition-all duration-150";
+        } else {
+          patText.className = "font-display text-sm font-bold text-rose-400";
+          patBar.className = "h-full bg-rose-500 transition-all duration-150";
+        }
+
+        document.getElementById("bar-protein-text").textContent = `${totals.protein} / ${g.targetProteinMin}–${g.targetProteinMax}g`;
+        const pFill = Math.min(100, Math.round((totals.protein / Math.max(1, g.targetProteinMax)) * 100));
+        document.getElementById("bar-protein-fill").style.width = `${pFill}%`;
+
+        document.getElementById("bar-carbs-text").textContent = `${totals.carbs} / ${g.targetCarbsMin}–${g.targetCarbsMax}g`;
+        const cFill = Math.min(100, Math.round((totals.carbs / Math.max(1, g.targetCarbsMax)) * 100));
+        document.getElementById("bar-carbs-fill").style.width = `${cFill}%`;
+
+        document.getElementById("bar-fibre-text").textContent = `${totals.fibre} / >=${g.targetFibreMin}g`;
+        const fFill = Math.min(100, Math.round((totals.fibre / Math.max(1, g.targetFibreMin)) * 100));
+        document.getElementById("bar-fibre-fill").style.width = `${fFill}%`;
+      }
+
+      const C = 201;
+      const tot = totals.totalShare;
+      const arcVeg = document.getElementById("arc-veg");
+      const arcPro = document.getElementById("arc-protein");
+      const arcCarb = document.getElementById("arc-carb");
+      const arcTreat = document.getElementById("arc-treat");
+
+      if (tot > 0) {
+        const lVeg = (totals.vegShare / tot) * C;
+        const lPro = (totals.proteinShare / tot) * C;
+        const lCarb = (totals.grainShare / tot) * C;
+        const lTreat = (totals.treatShare / tot) * C;
+
+        arcVeg.setAttribute("stroke-dasharray", `${lVeg} ${C}`);
+        arcVeg.setAttribute("stroke-dashoffset", "0");
+
+        arcPro.setAttribute("stroke-dasharray", `${lPro} ${C}`);
+        arcPro.setAttribute("stroke-dashoffset", `${-lVeg}`);
+
+        arcCarb.setAttribute("stroke-dasharray", `${lCarb} ${C}`);
+        arcCarb.setAttribute("stroke-dashoffset", `${-(lVeg + lPro)}`);
+
+        arcTreat.setAttribute("stroke-dasharray", `${lTreat} ${C}`);
+        arcTreat.setAttribute("stroke-dashoffset", `${-(lVeg + lPro + lCarb)}`);
+
+        document.getElementById("plate-balance-score").textContent = `${totals.plateScore}%`;
+      } else {
+        [arcVeg, arcPro, arcCarb, arcTreat].forEach((a) => a.setAttribute("stroke-dasharray", `0 ${C}`));
+        document.getElementById("plate-balance-score").textContent = "--";
+      }
+
+      document.getElementById("hud-calories").textContent = `${totals.calories} kcal · ${totals.sodium}mg Na · ${totals.satFat}g Sat Fat`;
+      document.getElementById("hud-tray-total-badge").textContent =
+        `Subtotal: $${totals.price} · ${totals.protein}g P | ${totals.carbs}g C | ${totals.fibre}g F`;
+      document.getElementById("tray-count-badge").textContent = `${state.tray.length} / 4 Plated`;
+
+      const pillsWrap = document.getElementById("tray-pills");
+      if (state.tray.length === 0) {
+        pillsWrap.innerHTML = `<span class="text-[11px] italic text-stone-500 py-2">Copper Tray is empty — click any dish below and lock the GREEN zone to plate...</span>`;
+      } else {
+        pillsWrap.innerHTML = state.tray.map((item, idx) => `
+          <div class="flex items-center justify-between gap-2 bg-stone-950/90 border ${item.perfectPrep ? "border-emerald-500/40" : "border-rose-500/40"} rounded-lg px-2 py-1 text-[11px]">
+            <div class="flex items-center gap-1.5 truncate">
+              <span>${item.icon}</span>
+              <span class="font-bold text-white truncate">${item.shortName}</span>
+              <span class="text-[9.5px] px-1 rounded ${item.perfectPrep ? "bg-emerald-500/20 text-emerald-300" : "bg-rose-500/20 text-rose-300"} font-bold">
+                ${item.perfectPrep ? "GREEN" : "RED"}
+              </span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-[10px] text-amber-200 font-semibold">${item.protein}P / ${item.carbs}C / ${item.fibre}F · $${item.price}</span>
+              <button type="button" data-remove-idx="${idx}" class="remove-tray-btn px-1.5 py-0.5 rounded bg-rose-950 hover:bg-rose-800 text-rose-200 font-bold text-[10px]">✕</button>
+            </div>
+          </div>
+        `).join("");
+
+        pillsWrap.querySelectorAll(".remove-tray-btn").forEach((btn) => {
+          btn.addEventListener("click", () => removeTrayItem(Number(btn.getAttribute("data-remove-idx"))));
+        });
+      }
+
+      const teaBtn = document.getElementById("btn-hospitality");
+      const boostPct = Math.round(getTeaPatienceBoost() * 100);
+      if (state.teaState.brewing) {
+        teaBtn.textContent = `STEEPING TEA... ${state.teaState.timer.toFixed(1)}s`;
+        teaBtn.className = "col-span-8 game-btn rounded-xl py-2 px-2 bg-sky-900 text-sky-200 font-display font-bold text-xs border border-sky-400/60 shadow";
+      } else {
+        teaBtn.textContent = `COMPLIMENTARY TEA (+${boostPct}%) [T]`;
+        teaBtn.className = "col-span-8 game-btn rounded-xl py-2 px-2 bg-gradient-to-r from-rose-700 to-amber-700 text-amber-50 font-display font-bold text-xs border border-amber-300/60 shadow";
+      }
+    }
+
+    function renderGuideModal() {
+      const grid = document.getElementById("guide-dish-grid");
+      grid.innerHTML = STATIONS.map((st) => `
+        <div class="bg-stone-900/95 border border-amber-500/30 rounded-2xl p-3">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-amber-300 mb-2">${st.title}</div>
+          <div class="space-y-2">
+            ${st.dishes.map((d) => `
+              <div class="bg-stone-950/90 border border-white/10 rounded-xl p-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-display text-sm font-bold text-white">${d.icon} ${d.name}</span>
+                  <span class="text-xs font-extrabold text-emerald-300">$${getDishPrice(d)}</span>
+                </div>
+                <div class="text-[11px] font-bold text-teal-300 mt-0.5">
+                  ${d.protein}g Protein · ${d.carbs}g Carbs · ${d.fibre}g Fibre · ${d.calories} kcal · ${d.satFat}g Sat Fat · ${d.sodium}mg Na
+                </div>
+                <p class="text-[10.5px] text-stone-400 mt-0.5">${d.note}</p>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // =========================================================================
+    // 15. SIMULATION UPDATE LOOP (dt)
+    // =========================================================================
+    function updateSimulation(dt) {
+      state.animTime += dt;
+
+      if (hasUpgrade("oud_kanun_corner") && Math.random() < dt * 1.4) {
+        state.musicNotes.push({
+          x: 705 + (Math.random() - 0.5) * 34,
+          y: 165,
+          vx: (Math.random() - 0.5) * 14,
+          vy: -22 - Math.random() * 14,
+          glyph: Math.random() < 0.5 ? "♪" : "♫",
+          life: 2.2
+        });
+      }
+      for (let i = state.musicNotes.length - 1; i >= 0; i--) {
+        const n = state.musicNotes[i];
+        n.x += n.vx * dt;
+        n.y += n.vy * dt;
+        n.life -= dt;
+        if (n.life <= 0) state.musicNotes.splice(i, 1);
+      }
+
+      if (state.screen !== "PLAYING") return;
+
+      state.timeLeft -= dt;
+      if (state.timeLeft <= 0) {
+        state.timeLeft = 0;
+        updateAllHUD();
+        finishDayShift();
+        return;
+      }
+
+      const chefSpeed = hasUpgrade("master_chef_apron") ? 460 : 370;
+      const dxChef = state.chef.targetX - state.chef.x;
+      if (Math.abs(dxChef) > 2) {
+        const step = Math.sign(dxChef) * Math.min(Math.abs(dxChef), chefSpeed * dt);
+        state.chef.x += step;
+        state.chef.facing = Math.sign(dxChef);
+        state.chef.bob += dt * 14;
+      }
+
+      if (state.prepMiniGame.active) {
+        const mg = state.prepMiniGame;
+        mg.elapsed += dt;
+        mg.needle += mg.dir * mg.speed * dt;
+        if (mg.needle >= 0.96) {
+          mg.needle = 0.96;
+          mg.dir = -1;
+        } else if (mg.needle <= 0.04) {
+          mg.needle = 0.04;
+          mg.dir = 1;
+        }
+        const needleEl = document.getElementById("hud-mg-needle");
+        if (needleEl) needleEl.style.left = `${mg.needle * 100}%`;
+      }
+
+      if (state.teaState.brewing) {
+        state.teaState.timer -= dt;
+        state.teaState.steamTimer += dt;
+        if (state.teaState.timer <= 0) {
+          completeTeaBrew();
+        }
+      }
+
+      // Flying Tulip Tea Glass to Guest
+      for (let i = state.flyingTeas.length - 1; i >= 0; i--) {
+        const ft = state.flyingTeas[i];
+        ft.progress += dt * 2.8;
+        if (ft.progress >= 1) {
+          if (state.guest && state.guest.phase !== "EXITING") {
+            const boostSec = state.guest.maxPatience * ft.boostPct;
+            state.guest.patience = Math.min(state.guest.maxPatience, state.guest.patience + boostSec);
+            state.guest.teaServed = true;
+            spawnBurst(state.guest.x, 155, "#fb7185", 14);
+            spawnFloatingText(state.guest.x, 118, `Complimentary Tea! +${Math.round(ft.boostPct * 100)}% Patience`, "#fda4af");
+          }
+          state.flyingTeas.splice(i, 1);
+          updateAllHUD();
+        }
+      }
+
+      // Flying Plated Dishes onto Copper Tray
+      for (let i = state.flyingItems.length - 1; i >= 0; i--) {
+        const f = state.flyingItems[i];
+        f.progress += dt * 3.8;
+        if (f.progress >= 1) {
+          if (state.tray.length < 4) {
+            state.tray.push(f.platedItem);
+          }
+          state.flyingItems.splice(i, 1);
+          updateAllHUD();
+        }
+      }
+
+      // Single Customer Lifecycle
+      if (state.guest) {
+        const g = state.guest;
+        g.bob += dt * 7;
+
+        if (g.phase === "ENTERING") {
+          const dx = g.targetX - g.x;
+          if (Math.abs(dx) <= 3) {
+            g.x = g.targetX;
+            g.phase = "WAITING";
+          } else {
+            g.x += Math.sign(dx) * 195 * dt;
+          }
+        } else if (g.phase === "WAITING") {
+          g.patience -= dt;
+          if (g.patience <= 0) {
+            g.patience = 0;
+            g.exitResult = "TIMEOUT";
+            g.phase = "EXITING";
+            g.targetX = 580;
+            state.combo = 1;
+            sfx.playRedZoneWarning();
+            spawnFloatingText(g.x, 112, "Guest Left — Patience Ran Out!", "#f87171", 2.0);
+          }
+        } else if (g.phase === "EXITING") {
+          const dx = g.targetX - g.x;
+          if (Math.abs(dx) <= 4) {
+            state.guest = null;
+            state.nextGuestDelay = 0.65;
+          } else {
+            g.x += Math.sign(dx) * 230 * dt;
+          }
+        }
+      } else {
+        state.nextGuestDelay -= dt;
+        if (state.nextGuestDelay <= 0) {
+          spawnSingleGuest();
+        }
+      }
+
+      if (hasUpgrade("pamuk_van_cat")) {
+        const cat = state.pets.cat;
+        const dx = cat.targetX - cat.x;
+        if (Math.abs(dx) > 3) {
+          cat.x += Math.sign(dx) * 58 * dt;
+          cat.dir = Math.sign(dx);
+          cat.bob += dt * 11;
+        } else {
+          cat.waitTimer -= dt;
+          if (cat.waitTimer <= 0) {
+            cat.targetX = 165 + Math.random() * 440;
+            cat.waitTimer = 2.4 + Math.random() * 2.5;
+          }
+        }
+      }
+
+      if (hasUpgrade("karabas_anatolian_pup")) {
+        const pup = state.pets.pup;
+        pup.wagPhase += dt * 9;
+        if (pup.jumpTimer > 0) {
+          pup.jumpTimer = Math.max(0, pup.jumpTimer - dt);
+        }
+      }
+
+      for (let i = state.particles.length - 1; i >= 0; i--) {
+        const p = state.particles[i];
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.vy += 170 * dt;
+        p.life -= dt;
+        if (p.life <= 0) state.particles.splice(i, 1);
+      }
+
+      for (let i = state.floatingTexts.length - 1; i >= 0; i--) {
+        const ft = state.floatingTexts[i];
+        ft.y -= 24 * dt;
+        ft.life -= dt;
+        if (ft.life <= 0) state.floatingTexts.splice(i, 1);
+      }
+
+      updateAllHUD();
+    }
+
+    // =========================================================================
+    // 16. 2D CANVAS RENDERING (840x620 LOGICAL SPACE)
+    // =========================================================================
+    function drawRestaurantScene() {
+      ctx.clearRect(0, 0, LOGICAL_W, LOGICAL_H);
+
+      // 1. Warm Anatolian Dining Wall & Terracotta Kitchen Floor
+      const wallGrad = ctx.createLinearGradient(0, 0, 0, 240);
+      wallGrad.addColorStop(0, "#29180e");
+      wallGrad.addColorStop(1, "#3d2314");
+      ctx.fillStyle = wallGrad;
+      ctx.fillRect(0, 0, LOGICAL_W, 240);
+
+      // Decorative Iznik Tile Backsplash
+      const iznikUnlocked = hasUpgrade("iznik_tiles_lamps");
+      ctx.fillStyle = iznikUnlocked ? "#0f4c5c" : "#1f3a44";
+      ctx.fillRect(0, 178, LOGICAL_W, 62);
+
+      for (let tx = 14; tx < LOGICAL_W; tx += 44) {
+        ctx.strokeStyle = iznikUnlocked ? "#2dd4bf" : "rgba(45, 212, 191, 0.35)";
+        ctx.lineWidth = iznikUnlocked ? 2 : 1.2;
+        ctx.beginPath();
+        ctx.arc(tx + 16, 209, 13, 0, Math.PI * 2);
+        ctx.stroke();
+        if (iznikUnlocked) {
+          ctx.fillStyle = "rgba(251, 191, 36, 0.55)";
+          ctx.beginPath();
+          ctx.arc(tx + 16, 209, 4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Ottoman Brass Pendant Lamps (if Iznik Tiles & Brass Lamps unlocked)
+      if (iznikUnlocked) {
+        [185, 420, 655].forEach((lx, idx) => {
+          const sway = Math.sin(state.animTime * 1.6 + idx) * 2.5;
+          ctx.strokeStyle = "#f59e0b";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(lx, 0);
+          ctx.lineTo(lx + sway, 46);
+          ctx.stroke();
+
+          const glow = ctx.createRadialGradient(lx + sway, 62, 4, lx + sway, 62, 54);
+          glow.addColorStop(0, "rgba(251, 191, 36, 0.45)");
+          glow.addColorStop(1, "rgba(251, 191, 36, 0)");
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.arc(lx + sway, 62, 54, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = idx === 1 ? "#0d9488" : "#d97706";
+          ctx.beginPath();
+          ctx.arc(lx + sway, 60, 14, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "#fde68a";
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+        });
+      }
+
+      // Kitchen Tile Floor
+      const floorGrad = ctx.createLinearGradient(0, 240, 0, LOGICAL_H);
+      floorGrad.addColorStop(0, "#2b190f");
+      floorGrad.addColorStop(1, "#190e08");
+      ctx.fillStyle = floorGrad;
+      ctx.fillRect(0, 240, LOGICAL_W, LOGICAL_H - 240);
+
+      // Olive Tree & Anatolian Kilim Decor Upgrade
+      if (hasUpgrade("olive_tree_kilim")) {
+        drawRoundRect(ctx, 145, 376, 550, 52, 10);
+        ctx.fillStyle = "#7f1d1d";
+        ctx.fill();
+        ctx.strokeStyle = "#f59e0b";
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        for (let kx = 175; kx <= 665; kx += 55) {
+          ctx.fillStyle = "#d97706";
+          ctx.beginPath();
+          ctx.moveTo(kx, 390);
+          ctx.lineTo(kx + 14, 402);
+          ctx.lineTo(kx, 414);
+          ctx.lineTo(kx - 14, 402);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // Potted Olive Tree on Left Wall
+        ctx.fillStyle = "#b45309";
+        ctx.beginPath();
+        ctx.moveTo(62, 165);
+        ctx.lineTo(94, 165);
+        ctx.lineTo(88, 198);
+        ctx.lineTo(68, 198);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = "#78350f";
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(78, 165);
+        ctx.lineTo(78, 118);
+        ctx.stroke();
+
+        ctx.fillStyle = "#4d7c0f";
+        ctx.beginPath();
+        ctx.arc(78, 106, 26, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#65a30d";
+        ctx.beginPath();
+        ctx.arc(64, 114, 17, 0, Math.PI * 2);
+        ctx.arc(92, 114, 17, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Live Oud & Kanun Corner Decor Upgrade (with Live Musicians)
+      if (hasUpgrade("oud_kanun_corner")) {
+        drawRoundRect(ctx, 642, 108, 158, 102, 12);
+        ctx.fillStyle = "rgba(69, 26, 3, 0.88)";
+        ctx.fill();
+        ctx.strokeStyle = "#f59e0b";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Musician #1 (Oud Player)
+        const m1Bob = Math.sin(state.animTime * 4.5) * 1.5;
+        ctx.fillStyle = "#9a3412";
+        drawRoundRect(ctx, 666, 154 + m1Bob, 24, 30, 7);
+        ctx.fill();
+        ctx.fillStyle = "#f5d0a9";
+        ctx.beginPath();
+        ctx.arc(678, 144 + m1Bob, 9, 0, Math.PI * 2);
+        ctx.fill();
+        // Turkish Oud
+        ctx.fillStyle = "#d97706";
+        ctx.beginPath();
+        ctx.ellipse(682, 171 + m1Bob, 11, 14, -0.35, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#fde68a";
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(676, 160 + m1Bob);
+        ctx.lineTo(664, 142 + m1Bob);
+        ctx.stroke();
+
+        // Musician #2 (Kanun Player)
+        const m2Bob = Math.cos(state.animTime * 4.5) * 1.5;
+        ctx.fillStyle = "#0f766e";
+        drawRoundRect(ctx, 738, 154 + m2Bob, 24, 30, 7);
+        ctx.fill();
+        ctx.fillStyle = "#f5d0a9";
+        ctx.beginPath();
+        ctx.arc(750, 144 + m2Bob, 9, 0, Math.PI * 2);
+        ctx.fill();
+        // Kanun Zither
+        ctx.fillStyle = "#92400e";
+        ctx.beginPath();
+        ctx.moveTo(724, 184);
+        ctx.lineTo(778, 184);
+        ctx.lineTo(768, 164);
+        ctx.lineTo(724, 164);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = "#fbbf24";
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        ctx.fillStyle = "#fde68a";
+        ctx.font = "700 9.5px 'Plus Jakarta Sans', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("LIVE OUD & KANUN (+$2)", 721, 202);
+
+        for (const n of state.musicNotes) {
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, n.life);
+          ctx.fillStyle = "#fde047";
+          ctx.font = "bold 16px sans-serif";
+          ctx.fillText(n.glyph, n.x, n.y);
+          ctx.restore();
+        }
+      }
+
+      // 2. Single Active Guest Behind Service Counter
+      if (state.guest) {
+        drawGuest(state.guest);
+      }
+
+      // 3. Copper Tea Maker (Complimentary Turkish Tea)
+      drawTeaMaker();
+
+      // 4. Service Pass Counter
+      drawServiceCounter();
+
+      // 5. Copper Plating Tray & Live TRAY TOTAL Card
+      drawCopperTrayAndTotalCard();
+
+      // 6. Chef & Restaurant Pets
+      drawChef();
+      if (hasUpgrade("pamuk_van_cat")) drawPamukCat();
+      if (hasUpgrade("karabas_anatolian_pup")) drawKarabasPup();
+
+      // 7. 4 Turkish Kitchen Stations at Bottom
+      drawKitchenStations();
+
+      // 8. Active [ RED | GREEN | RED ] Floating Timing Bar Over Station
+      if (state.prepMiniGame.active) {
+        drawStationMiniGameBar();
+      }
+
+      // 9. Flying Plated Dishes & Flying Tulip Tea Glasses
+      for (const f of state.flyingItems) {
+        const t = Math.min(1, f.progress);
+        const ease = 1 - Math.pow(1 - t, 3);
+        const fx = f.startX + (f.targetX - f.startX) * ease;
+        const fy = f.startY + (f.targetY - f.startY) * ease - Math.sin(t * Math.PI) * 58;
+        ctx.font = "28px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(f.icon, fx, fy);
+      }
+
+      for (const ft of state.flyingTeas) {
+        const t = Math.min(1, ft.progress);
+        const ease = 1 - Math.pow(1 - t, 2.5);
+        const tx = ft.startX + (ft.targetX - ft.startX) * ease;
+        const ty = ft.startY + (ft.targetY - ft.startY) * ease - Math.sin(t * Math.PI) * 44;
+
+        // Tulip Turkish Tea Glass on Saucer
+        ctx.fillStyle = "#f8fafc";
+        ctx.beginPath();
+        ctx.ellipse(tx, ty + 9, 11, 3.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#b91c1c";
+        drawRoundRect(ctx, tx - 5, ty - 7, 10, 15, 3);
+        ctx.fill();
+        ctx.strokeStyle = "#fde68a";
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+      }
+
+      // 10. Particles & Floating Texts
+      for (const p of state.particles) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      for (const ft of state.floatingTexts) {
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, ft.life / (ft.maxLife * 0.45));
+        ctx.font = "800 14px 'Plus Jakarta Sans', sans-serif";
+        ctx.textAlign = "center";
+        const w = ctx.measureText(ft.text).width + 20;
+        drawRoundRect(ctx, ft.x - w / 2, ft.y - 14, w, 24, 8);
+        ctx.fillStyle = "rgba(12, 8, 5, 0.88)";
+        ctx.fill();
+        ctx.strokeStyle = ft.color;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.fillStyle = ft.color;
+        ctx.fillText(ft.text, ft.x, ft.y + 2);
+        ctx.restore();
+      }
+    }
+
+    function drawGuest(g) {
+      const bobY = Math.sin(g.bob) * 2.5;
+      const gx = g.x;
+      const gy = 178 + bobY;
+
+      drawRoundRect(ctx, gx - 26, gy, 52, 62, 16);
+      ctx.fillStyle = g.persona.shirtColor;
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.25)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = "#f5d0a9";
+      ctx.beginPath();
+      ctx.arc(gx, gy - 22, 23, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = g.persona.hairColor;
+      ctx.beginPath();
+      ctx.arc(gx, gy - 27, 23, Math.PI, 0);
+      ctx.fill();
+
+      const patRatio = Math.max(0, Math.min(1, g.patience / g.maxPatience));
+      ctx.fillStyle = "#1c1917";
+      ctx.beginPath();
+      ctx.arc(gx - 8, gy - 22, 2.6, 0, Math.PI * 2);
+      ctx.arc(gx + 8, gy - 22, 2.6, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = "#1c1917";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      if (g.phase === "EXITING" && (g.exitResult === "PERFECT" || g.exitResult === "GOOD")) {
+        ctx.arc(gx, gy - 16, 8, 0.1 * Math.PI, 0.9 * Math.PI);
+      } else if (patRatio < 0.35 || (g.phase === "EXITING" && g.exitResult === "TIMEOUT")) {
+        ctx.arc(gx, gy - 9, 7, 1.15 * Math.PI, 1.85 * Math.PI);
+      } else {
+        ctx.arc(gx, gy - 17, 6, 0.15 * Math.PI, 0.85 * Math.PI);
+      }
+      ctx.stroke();
+
+      // Live Color-Coded Pill Patience Bar Floating Above Guest's Head
+      if (g.phase === "WAITING" || g.phase === "ENTERING") {
+        const barW = 90;
+        const barH = 12;
+        const barX = gx - barW / 2;
+        const barY = gy - 64;
+
+        drawRoundRect(ctx, barX - 2, barY - 2, barW + 4, barH + 4, 7);
+        ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
+        ctx.fill();
+        ctx.strokeStyle = patRatio < 0.25 ? "#fb7185" : "rgba(255, 255, 255, 0.28)";
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        let fillColor = "#10b981";
+        if (patRatio < 0.25) {
+          const pulse = 0.72 + 0.28 * Math.sin(state.animTime * 11);
+          fillColor = `rgba(244, 63, 94, ${pulse.toFixed(2)})`;
+        } else if (patRatio <= 0.55) {
+          fillColor = "#f59e0b";
+        }
+
+        const innerW = Math.max(0, barW * patRatio);
+        if (innerW > 0) {
+          drawRoundRect(ctx, barX, barY, innerW, barH, 5);
+          ctx.fillStyle = fillColor;
+          ctx.fill();
+        }
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "800 8.5px 'Plus Jakarta Sans', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(`PATIENCE ${Math.round(patRatio * 100)}%`, gx, barY + 9);
+      }
+
+      if (g.phase === "WAITING") {
+        const bx = gx;
+        const by = gy - 104;
+        drawRoundRect(ctx, bx - 108, by - 26, 216, 48, 12);
+        ctx.fillStyle = "rgba(15, 23, 42, 0.94)";
+        ctx.fill();
+        ctx.strokeStyle = "#2dd4bf";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = "#5eead4";
+        ctx.font = "800 10.5px 'Plus Jakarta Sans', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(g.patternLabel.toUpperCase(), bx, by - 9);
+
+        ctx.fillStyle = "#fef3c7";
+        ctx.font = "700 10.5px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText(`P: ${g.targetProteinMin}-${g.targetProteinMax}g | C: ${g.targetCarbsMin}-${g.targetCarbsMax}g | F: >=${g.targetFibreMin}g`, bx, by + 9);
+      }
+    }
+
+    function drawTeaMaker() {
+      const { x, y, w, h } = TEA_MAKER_RECT;
+      drawRoundRect(ctx, x, y, w, h, 14);
+      ctx.fillStyle = "#291810";
+      ctx.fill();
+      ctx.strokeStyle = state.teaState.brewing ? "#38bdf8" : "#d97706";
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      // Electric Base Plate
+      drawRoundRect(ctx, x + 24, y + 80, 64, 10, 4);
+      ctx.fillStyle = "#1c1917";
+      ctx.fill();
+      ctx.strokeStyle = "#78716c";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      // Glowing LED
+      ctx.fillStyle = state.teaState.brewing ? "#38bdf8" : "#10b981";
+      ctx.beginPath();
+      ctx.arc(x + 34, y + 85, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Lower Copper Kettle
+      const grad = ctx.createLinearGradient(x + 32, y, x + 80, y);
+      grad.addColorStop(0, "#b45309");
+      grad.addColorStop(0.5, "#f59e0b");
+      grad.addColorStop(1, "#92400e");
+      ctx.fillStyle = grad;
+      drawRoundRect(ctx, x + 34, y + 44, 44, 36, 11);
+      ctx.fill();
+
+      // Handle
+      ctx.strokeStyle = "#1c1917";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(x + 78, y + 61, 8, -Math.PI / 2, Math.PI / 2);
+      ctx.stroke();
+
+      // Upper Glass & Copper Steeping Teapot
+      ctx.fillStyle = "rgba(186, 230, 253, 0.35)";
+      ctx.beginPath();
+      ctx.arc(x + 56, y + 31, 13, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#fbbf24";
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+
+      ctx.fillStyle = "rgba(180, 53, 15, 0.78)";
+      ctx.beginPath();
+      ctx.arc(x + 56, y + 33, 10, 0.1 * Math.PI, 0.9 * Math.PI);
+      ctx.fill();
+
+      if (state.teaState.brewing) {
+        for (let s = 0; s < 3; s++) {
+          const sy = y + 14 - ((state.animTime * 28 + s * 10) % 24);
+          ctx.strokeStyle = "rgba(255,255,255,0.65)";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(x + 48 + s * 8, sy, 4, 0, Math.PI);
+          ctx.stroke();
+        }
+      }
+
+      ctx.fillStyle = "#fde68a";
+      ctx.font = "800 9.5px 'Plus Jakarta Sans', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("COPPER TEA MAKER", x + w / 2, y + 101);
+
+      if (state.teaState.brewing) {
+        const pct = Math.max(0, 1 - state.teaState.timer / state.teaState.duration);
+        drawRoundRect(ctx, x + 12, y + 106, w - 24, 10, 5);
+        ctx.fillStyle = "#0c4a6e";
+        ctx.fill();
+        drawRoundRect(ctx, x + 12, y + 106, (w - 24) * pct, 10, 5);
+        ctx.fillStyle = "#38bdf8";
+        ctx.fill();
+      } else {
+        ctx.fillStyle = "#fda4af";
+        ctx.font = "700 9px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText(`Free Tea (+${Math.round(getTeaPatienceBoost() * 100)}%) [T]`, x + w / 2, y + 114);
+      }
+    }
+
+    function drawServiceCounter() {
+      const { x, y, w, h } = COUNTER_RECT;
+      drawRoundRect(ctx, x, y, w, h, 14);
+      ctx.fillStyle = "#3b2316";
+      ctx.fill();
+      ctx.strokeStyle = "#d97706";
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      ctx.fillStyle = "#fcd34d";
+      ctx.font = "800 12px 'Fredoka', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("SERVICE PASS COUNTER", x + w / 2, y + 24);
+
+      ctx.fillStyle = "#e7e5e4";
+      ctx.font = "600 10.5px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText("Click Counter or Press [ENTER] to Serve Tray", x + w / 2, y + 44);
+
+      if (state.guest && state.guest.phase === "WAITING") {
+        drawRoundRect(ctx, x + 22, y + 58, w - 44, 44, 10);
+        ctx.fillStyle = "rgba(13, 148, 136, 0.28)";
+        ctx.fill();
+        ctx.strokeStyle = "#2dd4bf";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = "#99f6e4";
+        ctx.font = "800 11px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText(`Active: ${state.guest.persona.name}`, x + w / 2, y + 76);
+
+        ctx.fillStyle = "#fde68a";
+        ctx.font = "700 10px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText(`Goal: ${state.guest.persona.goal}`, x + w / 2, y + 93);
+      }
+    }
+
+    function drawCopperTrayAndTotalCard() {
+      const { x, y, w, h } = TRAY_RECT;
+      drawRoundRect(ctx, x, y, w, h, 14);
+      ctx.fillStyle = "#26160e";
+      ctx.fill();
+      ctx.strokeStyle = "#f59e0b";
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      const trayCx = x + 84;
+      const trayCy = y + 66;
+      ctx.fillStyle = "#92400e";
+      ctx.beginPath();
+      ctx.ellipse(trayCx, trayCy, 72, 42, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#fbbf24";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      ctx.fillStyle = "#fde68a";
+      ctx.font = "800 10px 'Plus Jakarta Sans', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(`COPPER TRAY (${state.tray.length}/4)`, trayCx, y + 18);
+
+      state.tray.forEach((item, idx) => {
+        const ix = trayCx - 26 + (idx % 2) * 52;
+        const iy = trayCy - 12 + Math.floor(idx / 2) * 28;
+        ctx.font = "22px sans-serif";
+        ctx.fillText(item.icon, ix, iy);
+      });
+
+      const cardX = x + 166;
+      const cardY = y + 10;
+      const cardW = 132;
+      const cardH = h - 20;
+
+      const totals = getTrayTotals();
+      const evalRes = evaluateTrayAgainstGuest(totals, state.guest);
+      const isReady = state.tray.length > 0 && (evalRes.tier === "PERFECT" || evalRes.tier === "GOOD");
+
+      drawRoundRect(ctx, cardX, cardY, cardW, cardH, 10);
+      ctx.fillStyle = isReady ? "rgba(6, 78, 59, 0.9)" : "rgba(15, 23, 42, 0.92)";
+      ctx.fill();
+      ctx.strokeStyle = isReady ? "#34d399" : "#f59e0b";
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+
+      ctx.fillStyle = isReady ? "#6ee7b7" : "#fcd34d";
+      ctx.font = "800 10px 'Plus Jakarta Sans', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("TRAY TOTAL", cardX + cardW / 2, cardY + 16);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "800 11.5px 'Fredoka', sans-serif";
+      ctx.fillText(`${totals.protein}g P • ${totals.carbs}g C • ${totals.fibre}g F`, cardX + cardW / 2, cardY + 36);
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "600 9.5px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText(`$${totals.price} · ${totals.calories} kcal · ${totals.satFat}g SatFat`, cardX + cardW / 2, cardY + 53);
+
+      drawRoundRect(ctx, cardX + 8, cardY + 66, cardW - 16, 26, 7);
+      ctx.fillStyle = isReady ? "#10b981" : state.tray.length === 0 ? "#334155" : "#d97706";
+      ctx.fill();
+
+      ctx.fillStyle = isReady ? "#052e16" : "#ffffff";
+      ctx.font = "800 9px 'Plus Jakarta Sans', sans-serif";
+      const statusLabel = isReady
+        ? "BALANCED & READY!"
+        : state.tray.length === 0
+          ? "EMPTY TRAY"
+          : `${evalRes.windowsMet}/3 MACROS MET`;
+      ctx.fillText(statusLabel, cardX + cardW / 2, cardY + 83);
+    }
+
+    function drawChef() {
+      const cx = state.chef.x;
+      const cy = state.chef.y + Math.sin(state.chef.bob) * 2;
+      const hasApron = hasUpgrade("master_chef_apron");
+
+      ctx.fillStyle = "rgba(0, 0, 0, 0.35)";
+      ctx.beginPath();
+      ctx.ellipse(cx, cy + 31, 20, 6, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Trousers & Kitchen Clogs
+      ctx.fillStyle = "#1e293b";
+      drawRoundRect(ctx, cx - 12, cy + 16, 10, 14, 3);
+      ctx.fill();
+      drawRoundRect(ctx, cx + 2, cy + 16, 10, 14, 3);
+      ctx.fill();
+
+      ctx.fillStyle = "#090d16";
+      drawRoundRect(ctx, cx - 14, cy + 27, 12, 5, 2.5);
+      ctx.fill();
+      drawRoundRect(ctx, cx + 2, cy + 27, 12, 5, 2.5);
+      ctx.fill();
+
+      // Cuffed Sleeves & Hands
+      const armSwing = Math.sin(state.chef.bob) * 2.5;
+      ctx.fillStyle = "#f8fafc";
+      drawRoundRect(ctx, cx - 24, cy - 13 + armSwing, 8, 22, 4);
+      ctx.fill();
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      drawRoundRect(ctx, cx + 16, cy - 13 - armSwing, 8, 22, 4);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#f5d0a9";
+      ctx.beginPath();
+      ctx.arc(cx - 20, cy + 10 + armSwing, 3.8, 0, Math.PI * 2);
+      ctx.arc(cx + 20, cy + 10 - armSwing, 3.8, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Double-Breasted White Chef Coat
+      drawRoundRect(ctx, cx - 18, cy - 16, 36, 34, 8);
+      ctx.fillStyle = "#ffffff";
+      ctx.fill();
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      // Crossed Lapel Seam
+      ctx.strokeStyle = "#94a3b8";
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      ctx.moveTo(cx - 7, cy - 15);
+      ctx.lineTo(cx + 4, cy - 3);
+      ctx.lineTo(cx + 4, cy + 17);
+      ctx.stroke();
+
+      // Two Vertical Rows of Chef Coat Buttons
+      ctx.fillStyle = hasApron ? "#d97706" : "#334155";
+      [-4, 5].forEach((bx) => {
+        [-6, 1, 8].forEach((by) => {
+          ctx.beginPath();
+          ctx.arc(cx + bx, cy + by, 1.7, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      });
+
+      // Waist Apron
+      drawRoundRect(ctx, cx - 16, cy + 5, 32, 14, 4);
+      ctx.fillStyle = hasApron ? "#fef3c7" : "#f1f5f9";
+      ctx.fill();
+      ctx.strokeStyle = hasApron ? "#d97706" : "#94a3b8";
+      ctx.lineWidth = hasApron ? 1.8 : 1.2;
+      ctx.stroke();
+
+      // Red Neck Kerchief
+      ctx.fillStyle = "#e11d48";
+      ctx.beginPath();
+      ctx.moveTo(cx - 8, cy - 16);
+      ctx.lineTo(cx + 8, cy - 16);
+      ctx.lineTo(cx, cy - 8);
+      ctx.closePath();
+      ctx.fill();
+
+      // Head
+      ctx.fillStyle = "#f5d0a9";
+      ctx.beginPath();
+      ctx.arc(cx, cy - 28, 14, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Eyes & Eyebrows
+      ctx.fillStyle = "#1c1917";
+      ctx.beginPath();
+      ctx.arc(cx - 5, cy - 30, 1.9, 0, Math.PI * 2);
+      ctx.arc(cx + 5, cy - 30, 1.9, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = "#292524";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(cx - 8, cy - 33.5);
+      ctx.lineTo(cx - 2.5, cy - 34);
+      ctx.moveTo(cx + 2.5, cy - 34);
+      ctx.lineTo(cx + 8, cy - 33.5);
+      ctx.stroke();
+
+      // Classic Curved Dark Mustache
+      ctx.fillStyle = "#1c1917";
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - 25.5);
+      ctx.quadraticCurveTo(cx - 5, cy - 27.5, cx - 10.5, cy - 22.5);
+      ctx.quadraticCurveTo(cx - 5.5, cy - 21.5, cx, cy - 23.2);
+      ctx.quadraticCurveTo(cx + 5.5, cy - 21.5, cx + 10.5, cy - 22.5);
+      ctx.quadraticCurveTo(cx + 5, cy - 27.5, cx, cy - 25.5);
+      ctx.closePath();
+      ctx.fill();
+
+      // Tall Pleated White Chef Toque Hat
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(cx - 7, cy - 49, 7, 0, Math.PI * 2);
+      ctx.arc(cx, cy - 51, 8, 0, Math.PI * 2);
+      ctx.arc(cx + 7, cy - 49, 7, 0, Math.PI * 2);
+      ctx.fill();
+
+      drawRoundRect(ctx, cx - 12, cy - 48, 24, 11, 3);
+      ctx.fillStyle = "#ffffff";
+      ctx.fill();
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      ctx.fillStyle = hasApron ? "#d97706" : "#0d9488";
+      ctx.fillRect(cx - 11.5, cy - 40.5, 23, 3);
+    }
+
+    function drawPamukCat() {
+      const cat = state.pets.cat;
+      const cx = cat.x;
+      const cy = cat.y + Math.sin(cat.bob) * 2;
+      const d = cat.dir;
+
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(cx - d * 14, cy);
+      ctx.quadraticCurveTo(cx - d * 26, cy - 18, cx - d * 20, cy - 26);
+      ctx.stroke();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, 16, 11, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(cx + d * 13, cy - 8, 10, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#06b6d4";
+      ctx.beginPath();
+      ctx.arc(cx + d * 16, cy - 9, 2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#f59e0b";
+      ctx.beginPath();
+      ctx.arc(cx + d * 11, cy - 9, 2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawKarabasPup() {
+      const pup = state.pets.pup;
+      const hop = pup.jumpTimer > 0 ? Math.abs(Math.sin(pup.jumpTimer * 12)) * 16 : 0;
+      const px = pup.x;
+      const py = pup.y - hop;
+
+      const wag = Math.sin(pup.wagPhase) * 6;
+      ctx.strokeStyle = "#d97706";
+      ctx.lineWidth = 4.5;
+      ctx.beginPath();
+      ctx.moveTo(px - 14, py);
+      ctx.lineTo(px - 24, py - 12 + wag);
+      ctx.stroke();
+
+      ctx.fillStyle = "#e7b872";
+      ctx.beginPath();
+      ctx.ellipse(px, py, 17, 12, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(px + 13, py - 9, 11, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#451a03";
+      ctx.beginPath();
+      ctx.arc(px + 17, py - 7, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawKitchenStations() {
+      STATION_LAYOUT.forEach((st, idx) => {
+        const stationData = STATIONS[idx];
+        const isSelected = state.selectedStation === idx;
+
+        drawRoundRect(ctx, st.x, st.y, st.w, st.h, 14);
+        ctx.fillStyle = st.color;
+        ctx.fill();
+        ctx.strokeStyle = isSelected ? "#fde047" : st.accent;
+        ctx.lineWidth = isSelected ? 3.5 : 2;
+        ctx.stroke();
+
+        drawRoundRect(ctx, st.x + 8, st.y + 8, st.w - 16, 22, 7);
+        ctx.fillStyle = "rgba(0,0,0,0.55)";
+        ctx.fill();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "800 9.5px 'Plus Jakarta Sans', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(st.badge, st.x + st.w / 2, st.y + 22);
+
+        stationData.dishes.forEach((dish, dIdx) => {
+          const ry = st.y + 36 + dIdx * 28;
+          const activeDish = isSelected && state.selectedDishIndex[idx] === dIdx;
+
+          drawRoundRect(ctx, st.x + 8, ry, st.w - 16, 24, 6);
+          ctx.fillStyle = activeDish ? "rgba(255,255,255,0.24)" : "rgba(0,0,0,0.34)";
+          ctx.fill();
+
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "700 9.5px 'Plus Jakarta Sans', sans-serif";
+          ctx.textAlign = "left";
+          ctx.fillText(`${dish.icon} ${dish.shortName}`, st.x + 13, ry + 15);
+
+          ctx.fillStyle = "#fde68a";
+          ctx.font = "800 8.5px 'Plus Jakarta Sans', sans-serif";
+          ctx.textAlign = "right";
+          ctx.fillText(`${dish.protein}P/${dish.carbs}C/${dish.fibre}F`, st.x + st.w - 13, ry + 15);
+        });
+      });
+    }
+
+    function drawStationMiniGameBar() {
+      const mg = state.prepMiniGame;
+      const st = STATION_LAYOUT[mg.stationId];
+      const bx = st.x - 12;
+      const by = st.y - 44;
+      const bw = st.w + 24;
+      const bh = 32;
+
+      drawRoundRect(ctx, bx, by, bw, bh, 9);
+      ctx.fillStyle = "#090d16";
+      ctx.fill();
+      ctx.strokeStyle = "#fbbf24";
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      const innerX = bx + 6;
+      const innerY = by + 6;
+      const innerW = bw - 12;
+      const innerH = bh - 12;
+
+      const halfGreen = getGreenZoneHalfWidth();
+      const leftRedW = innerW * (0.5 - halfGreen);
+      const greenW = innerW * (halfGreen * 2);
+
+      ctx.fillStyle = "#e11d48";
+      ctx.fillRect(innerX, innerY, leftRedW, innerH);
+
+      ctx.fillStyle = "#10b981";
+      ctx.fillRect(innerX + leftRedW, innerY, greenW, innerH);
+
+      ctx.fillStyle = "#e11d48";
+      ctx.fillRect(innerX + leftRedW + greenW, innerY, leftRedW, innerH);
+
+      const nx = innerX + innerW * mg.needle;
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(nx - 2.5, innerY - 3, 5, innerH + 6);
+    }
+
+    // =========================================================================
+    // 17. MAIN ANIMATION LOOP & INPUT HANDLERS
+    // =========================================================================
+    function gameLoop(timestamp) {
+      if (!state.lastTimestamp) state.lastTimestamp = timestamp;
+      const dt = Math.min(0.05, (timestamp - state.lastTimestamp) / 1000);
+      state.lastTimestamp = timestamp;
+
+      updateSimulation(dt);
+      drawRestaurantScene();
+      requestAnimationFrame(gameLoop);
+    }
+
+    function getCanvasLogicalPoint(evt) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+      const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+      return {
+        x: ((clientX - rect.left) / rect.width) * LOGICAL_W,
+        y: ((clientY - rect.top) / rect.height) * LOGICAL_H
+      };
+    }
+
+    function handleCanvasTap(evt) {
+      if (state.screen !== "PLAYING") return;
+      const pt = getCanvasLogicalPoint(evt);
+
+      if (state.prepMiniGame.active) {
+        lockDishPrep();
+        return;
+      }
+
+      if (pt.x >= TEA_MAKER_RECT.x && pt.x <= TEA_MAKER_RECT.x + TEA_MAKER_RECT.w &&
+          pt.y >= TEA_MAKER_RECT.y && pt.y <= TEA_MAKER_RECT.y + TEA_MAKER_RECT.h) {
+        triggerComplimentaryTea();
+        return;
+      }
+
+      if ((pt.x >= COUNTER_RECT.x && pt.x <= COUNTER_RECT.x + COUNTER_RECT.w &&
+           pt.y >= 110 && pt.y <= COUNTER_RECT.y + COUNTER_RECT.h) ||
+          (pt.x >= TRAY_RECT.x && pt.x <= TRAY_RECT.x + TRAY_RECT.w &&
+           pt.y >= TRAY_RECT.y && pt.y <= TRAY_RECT.y + TRAY_RECT.h)) {
+        serveOrder();
+        return;
+      }
+
+      if (hasUpgrade("pamuk_van_cat")) {
+        const cat = state.pets.cat;
+        if (Math.hypot(pt.x - cat.x, pt.y - cat.y) < 34) {
+          sfx.playCatMeow();
+          spawnBurst(cat.x, cat.y - 16, "#f472b6", 8);
+          spawnFloatingText(cat.x, cat.y - 26, "Pamuk Purrs! ♥", "#f9a8d4", 1.2);
+          return;
+        }
+      }
+      if (hasUpgrade("karabas_anatolian_pup")) {
+        const pup = state.pets.pup;
+        if (Math.hypot(pt.x - pup.x, pt.y - pup.y) < 34) {
+          pup.jumpTimer = 0.8;
+          sfx.playPuppyYip();
+          spawnBurst(pup.x, pup.y - 16, "#fbbf24", 8);
+          spawnFloatingText(pup.x, pup.y - 26, "Karabaş Wags! ♥", "#fde68a", 1.2);
+          return;
+        }
+      }
+
+      for (const st of STATION_LAYOUT) {
+        if (pt.x >= st.x && pt.x <= st.x + st.w && pt.y >= st.y && pt.y <= st.y + st.h) {
+          const relY = pt.y - (st.y + 36);
+          const dIdx = Math.max(0, Math.min(2, Math.floor(relY / 28)));
+          startDishPrep(st.id, dIdx);
+          return;
+        }
+      }
+    }
+
+    canvas.addEventListener("click", handleCanvasTap);
+    canvas.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      handleCanvasTap(e);
+    }, { passive: false });
+
+    window.addEventListener("keydown", (e) => {
+      const code = e.code;
+
+      if (state.screen === "START") {
+        if (code === "Enter" || code === "Space") {
+          e.preventDefault();
+          startShift();
+        }
+        return;
+      }
+
+      if (state.screen !== "PLAYING") return;
+
+      if (code === "Space" || code === "KeyE") {
+        e.preventDefault();
+        if (state.prepMiniGame.active) {
+          lockDishPrep();
+        } else {
+          startDishPrep(state.selectedStation, state.selectedDishIndex[state.selectedStation]);
+        }
+      } else if (code === "Enter") {
+        e.preventDefault();
+        serveOrder();
+      } else if (code === "KeyT") {
+        e.preventDefault();
+        triggerComplimentaryTea();
+      } else if (code === "KeyC") {
+        e.preventDefault();
+        clearTray();
+      } else if (code === "Digit1") {
+        selectStationAndDish(0);
+      } else if (code === "Digit2") {
+        selectStationAndDish(1);
+      } else if (code === "Digit3") {
+        selectStationAndDish(2);
+      } else if (code === "Digit4") {
+        selectStationAndDish(3);
+      } else if (code === "ArrowLeft" || code === "KeyA") {
+        selectStationAndDish((state.selectedStation + 3) % 4);
+      } else if (code === "ArrowRight" || code === "KeyD") {
+        selectStationAndDish((state.selectedStation + 1) % 4);
+      }
+    });
+
+    function bindAllControls() {
+      document.querySelectorAll(".station-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          selectStationAndDish(Number(tab.getAttribute("data-station")));
+        });
+      });
+
+      const prepBtn = document.getElementById("btn-prep");
+      if (prepBtn) {
+        prepBtn.addEventListener("click", () => {
+          if (state.prepMiniGame.active) {
+            lockDishPrep();
+          } else {
+            startDishPrep(state.selectedStation, state.selectedDishIndex[state.selectedStation]);
+          }
+        });
+      }
+
+      const mgTrack = document.getElementById("hud-mg-track");
+      if (mgTrack) {
+        mgTrack.addEventListener("click", () => {
+          if (state.prepMiniGame.active) lockDishPrep();
+        });
+      }
+
+      document.getElementById("btn-clear").addEventListener("click", clearTray);
+      document.getElementById("btn-hospitality").addEventListener("click", triggerComplimentaryTea);
+      document.getElementById("btn-serve").addEventListener("click", serveOrder);
+
+      const startBtn = document.getElementById("btn-start-game");
+      if (startBtn) {
+        startBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          startShift();
+        });
+      }
+
+      document.getElementById("btn-how-to-start").addEventListener("click", () => {
+        renderGuideModal();
+        document.getElementById("modal-guide").classList.remove("hidden");
+      });
+      document.getElementById("btn-guide").addEventListener("click", () => {
+        renderGuideModal();
+        document.getElementById("modal-guide").classList.remove("hidden");
+      });
+      document.getElementById("btn-close-guide").addEventListener("click", () => {
+        document.getElementById("modal-guide").classList.add("hidden");
+      });
+
+      document.getElementById("btn-upgrades-preview").addEventListener("click", openMidShiftUpgradePreview);
+
+      document.getElementById("btn-mute").addEventListener("click", () => {
+        sfx.muted = !sfx.muted;
+        document.getElementById("btn-mute").textContent = sfx.muted ? "Sound: OFF" : "Sound: ON";
+      });
+
+      document.getElementById("btn-pause").addEventListener("click", () => {
+        if (state.screen === "PLAYING") {
+          state.screen = "PAUSED";
+          document.getElementById("modal-pause").classList.remove("hidden");
+        } else if (state.screen === "PAUSED") {
+          state.screen = "PLAYING";
+          document.getElementById("modal-pause").classList.add("hidden");
+        }
+      });
+
+      document.getElementById("btn-resume").addEventListener("click", () => {
+        state.screen = "PLAYING";
+        document.getElementById("modal-pause").classList.add("hidden");
+      });
+
+      document.getElementById("btn-restart-pause").addEventListener("click", startShift);
+
+      document.querySelectorAll(".shop-filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.shopFilter = btn.getAttribute("data-filter");
+          document.querySelectorAll(".shop-filter-btn").forEach((b) => {
+            b.className = "shop-filter-btn game-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-stone-800 text-stone-200 border border-stone-600";
+          });
+          btn.className = "shop-filter-btn game-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500 text-stone-950 border border-amber-200";
+          renderShopUpgrades();
+        });
+      });
+
+      document.getElementById("btn-reset-save").addEventListener("click", () => {
+        career.day = 1;
+        career.wallet = 0;
+        career.upgrades = [];
+        safeStorageRemove(SAVE_KEY);
+        saveCareer();
+        updateAllHUD();
+        renderShopUpgrades();
+      });
+    }
+
+    function initGameApp() {
+      loadCareer();
+      updateStartSavedSummary();
+      bindAllControls();
+      resizeCanvas();
+      renderStationControls();
+      updateAllHUD();
+      requestAnimationFrame(gameLoop);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initGameApp);
+    } else {
+      initGameApp();
+    }
+  </script>
+</body>
+</html>
